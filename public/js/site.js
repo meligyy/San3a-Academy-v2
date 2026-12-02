@@ -680,12 +680,22 @@
     var topics = Array.prototype.slice.call(blog.querySelectorAll('[data-topic]'));
     var cat = new URLSearchParams(location.search).get('topic') || 'all';
     if (!topics.some(function (b) { return b.dataset.topic === cat; })) cat = 'all';
+    var search = blog.querySelector('[data-blog-search]'), none = blog.querySelector('[data-blog-none]'), term = '';
     function renderBlog() {
-      // "All" shows the featured article on its own; a topic hides it and filters its grid copy with the rest
-      if (feat) feat.hidden = cat !== 'all';
-      posts.forEach(function (p) { p.hidden = cat === 'all' ? p.hasAttribute('data-featured') : p.dataset.cat !== cat; });
+      // "All" shows the featured row on its own; a topic or a search hides it and filters one grid (featured copies included)
+      var looking = term.length > 0;
+      if (feat) feat.hidden = cat !== 'all' || looking;
+      var shown = 0;
+      posts.forEach(function (p) {
+        var inTopic = cat === 'all' ? (looking || !p.hasAttribute('data-featured')) : p.dataset.cat === cat;
+        var hit = !looking || (p.dataset.q || '').indexOf(term) !== -1;
+        p.hidden = !(inTopic && hit);
+        if (!p.hidden) shown++;
+      });
+      if (none) none.hidden = shown > 0;
       topics.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.topic === cat)); });
     }
+    if (search) search.addEventListener('input', function () { term = search.value.trim().toLowerCase(); renderBlog(); });
     // phones show the topics as one swipeable row: bring a topic chosen by link (?topic=) into view
     var picked = cat !== 'all' && topics.filter(function (b) { return b.dataset.topic === cat; })[0];
     if (picked && picked.parentNode.scrollWidth > picked.parentNode.clientWidth) picked.scrollIntoView({ block: 'nearest', inline: 'center' });
