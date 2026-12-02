@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+import Shapes from './Shapes.astro';
+import Img from './Img.astro';
+import { lp } from '../lib/url.js';
+import { s } from '../i18n/ui.js';
+import { site } from '../data/site.js';
+import { waHref } from '../lib/wa.js';
+import { navTitle } from '../lib/nav.js';
+import { getProgram } from '../lib/content.js';
+import { coursePrograms } from '../lib/v2.js';
+
+interface Props { lang: 'en' | 'ar' }
+const { lang } = Astro.props;
+const L = s(lang);
+const year = new Date().getFullYear();
+// v2: the flagship, then the courses and bootcamps (the hub's programs have their own column)
+const top = [getProgram('maker-diploma'), ...coursePrograms()].filter(Boolean).slice(0, 6);
+const socials = Object.entries(site.socials).filter(([, v]) => v);
+const socialName = lang === 'ar'
+  ? { facebook: 'فيسبوك', instagram: 'إنستجرام', linkedin: 'لينكدإن', youtube: 'يوتيوب', tiktok: 'تيك توك' }
+  : { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube', tiktok: 'TikTok' };
+const newTab = ` (${L.new_tab})`;
+const nlForm = site.tally.newsletter?.[lang] || site.tally.newsletter?.en;
+---
+<footer class="site-footer">
+  <div class="stripe-edge" aria-hidden="true"></div>
+  {nlForm && (
+    <div class="container">
+      <section class="nl-band" aria-labelledby="nl-title">
+        <div class="nl-copy">
+          <h2 id="nl-title" class="nl-title">{L.newsletter}</h2>
+          <p>{L.nl_text}</p>
+        </div>
+        <form class="nl-form" action={`https://tally.so/r/${nlForm}`} method="get" target="_blank" data-newsletter={nlForm}>
+          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="source" value="footer" />
+          <div class="nl-row">
+            <label class="sr-only" for="nl-email">{L.nl_label}</label>
+            <input id="nl-email" class="nl-input" type="email" name="email" required autocomplete="email" inputmode="email" placeholder={L.nl_placeholder} dir="ltr" aria-describedby="nl-note" />
+            <button class="btn btn-primary nl-btn" type="submit">{L.nl_button} <Icon name="arrow" class="arrow" /></button>
+          </div>
+          {/* filled by site.js when the address is missing or malformed (our own bilingual message, not the browser's bubble) */}
+          <p class="nl-error" id="nl-error" role="alert" data-nl-error data-missing={L.nl_err_missing} data-invalid={L.nl_err_invalid}></p>
+          <p class="nl-note" id="nl-note"><Icon name="check" /> {L.nl_note}</p>
+          <p class="nl-status" role="status" aria-live="polite" tabindex="-1" data-nl-status data-done-title={L.nl_success} data-done-text={L.nl_success_text} data-opening={L.nl_opening}></p>
+        </form>
+      </section>
+    </div>
+  )}
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Img src="/images/brand/logo-white.png" alt={lang === 'ar' ? 'صنعة أكاديمي' : 'San3a Academy'} width="200" height="112" sizes="100px" loading="lazy" decoding="async" />
+      <p>{L.footer_tag}</p>
+      <p class="fs-meta" style="color:var(--on-dark-3)">{L.part_of}</p>
+      <div class="socials">
+        {site.whatsapp && (
+          <a href={waHref(lang)} rel="noopener" target="_blank" data-track="footer_whatsapp" aria-label={`${lang === 'ar' ? 'كلّمنا على واتساب' : 'Chat with us on WhatsApp'}${newTab}`}><Icon name="whatsapp" /></a>
+        )}
+        {socials.map(([k, v]) => (
+          <a href={v} rel="noopener" target="_blank" aria-label={`${lang === 'ar' ? `${site.name.ar} على` : `${site.name.en} on`} ${socialName[k] || k}${newTab}`}><Icon name={k} /></a>
+        ))}
+      </div>
+    </div>
+    <div>
+      <h2>{L.nav_programs}</h2>
+      <ul>
+        {top.map((p) => <li><a href={lp(lang, `/programs/${p.slug}/`)}>{navTitle(p, lang)}</a></li>)}
+        <li><a class="f-all" href={lp(lang, '/programs/')}>{L.view_all_programs}<span class="nobr">&nbsp;<Icon name="arrow" class="arrow" /></span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{lang === 'ar' ? 'لمين' : 'Who it’s for'}</h2>
+      <ul>
+        <li><a href={lp(lang, '/youth/')}>{lang === 'ar' ? 'للطلبة والخريجين' : 'Students & graduates'}</a></li>
+        <li><a href={lp(lang, '/scholarships/')}>{L.nav_scholarships}</a></li>
+        <li><a href={lp(lang, '/kids/')}>{L.nav_kids}</a></li>
+        <li><a href={lp(lang, '/educators/')}>{L.nav_educators}</a></li>
+        <li><a href={lp(lang, '/partners/')}>{L.nav_orgs}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{site.name[lang]}</h2>
+      <ul>
+        <li><a href={lp(lang, '/about/')}>{L.nav_about_us}</a></li>
+        <li><a href={lp(lang, '/impact/')}>{L.nav_our_impact}</a></li>
+        <li><a href={lp(lang, '/blog/')}>{L.nav_blog}</a></li>
+        <li><a href={lp(lang, '/stories/')}>{L.nav_stories}</a></li>
+        <li><a href={lp(lang, '/partners/cases/')}>{L.nav_cases}</a></li>
+        <li><a href={lp(lang, '/news/')}>{L.nav_news}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{L.contact_us}</h2>
+      <ul>
+        <li><a href={`mailto:${site.email}`} class="ltr">{site.email}</a></li>
+        {site.phone && <li><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} class="ltr" dir="ltr">{site.phone}</a></li>}
+        <li><a href={site.mapUrl} rel="noopener" target="_blank"><span class="sr-only">{L.map_prefix} </span>{site.address[lang]}<span class="sr-only">{newTab}</span></a></li>
+        <li><a href={lp(lang, '/contact/')}>{L.nav_contact}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {year} {site.name[lang]} · {L.rights}</span>
+    <Shapes variant="cluster" class="fb-shapes" />
+  </div>
+</footer>

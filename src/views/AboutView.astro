@@ -1,0 +1,263 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Shapes from '../components/Shapes.astro';
+import StatsBand from '../components/StatsBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import HeroBg from '../components/HeroBg.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Img from '../components/Img.astro';
+import { url, lp, t, idx } from '../lib/url.js';
+import { arDigits } from '../lib/figures.js';
+import { s } from '../i18n/ui.js';
+import { seo } from '../lib/seo.js';
+import { site } from '../data/site.js';
+import A from '../content/pages/about.json';
+
+interface Props { lang: 'en' | 'ar' }
+const { lang } = Astro.props;
+const L = s(lang);
+const ar = lang === 'ar';
+const HERO = '/images/photos/gen-family-makerspace-session.jpg';
+const S = seo(Astro.site);
+const slugOf = (m) => m.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const personId = (m) => `${S.page('en', '/about/')}#${slugOf(m)}`; // one @id per person for both languages
+const pageTitle = t(A.hero.eyebrow, lang);
+// AboutPage about the one #org node (from Base), with the team as Person nodes that work for it
+const teamSchema = [
+  {
+    '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${S.page(lang, '/about/')}#webpage`,
+    name: pageTitle, url: S.page(lang, '/about/'), inLanguage: ar ? 'ar' : 'en', about: S.orgRef, mainEntity: S.orgRef,
+  },
+  ...A.team.map((m) => ({
+    '@context': 'https://schema.org', '@type': 'Person', '@id': personId(m),
+    name: ar && m.nameAr ? m.nameAr : m.name,
+    ...(m.nameAr ? { alternateName: ar ? m.name : m.nameAr } : {}),
+    jobTitle: t(m.role, lang),
+    ...(m.photo ? { image: S.abs(url(m.photo)) } : {}),
+    ...(m.linkedin ? { sameAs: [m.linkedin] } : {}),
+    worksFor: S.orgRef,
+  })),
+  { '@context': 'https://schema.org', '@id': S.orgId, employee: A.team.map((m) => ({ '@id': personId(m) })) },
+];
+// Where we teach: venues come from the programs' own location fields
+const where = [
+  { place: ar ? 'المعادي، القاهرة' : 'Maadi, Cairo', what: ar ? 'مقر صنعة وفاب لاب إيچيبت: دبلومة الميكر وستوديوهات التعلّم للأطفال والكورسات والمعسكرات.' : 'San3a HQ and Fab Lab Egypt: the Maker Diploma, Learning Studios for kids, courses and bootcamps.', href: '/programs/', link: ar ? 'كل البرامج' : 'All programs' },
+  { place: ar ? '٧ محافظات' : '7 governorates', what: ar ? 'Girls Make في القاهرة والإسكندرية والزقازيق والمنصورة والإسماعيلية وأسيوط وأسوان.' : 'Girls Make hubs in Cairo, Alexandria, Zagazig, Mansoura, Ismailia, Assiut and Aswan.', href: '/programs/girls-make/', link: 'Girls Make' },
+  { place: ar ? 'القاهرة وأسوان' : 'Cairo & Aswan', what: ar ? 'مراكز الابتكار اللي بتقدّم دبلومة EduMakers للمدرسين.' : 'The innovation hubs that run the EduMakers Diploma for educators.', href: '/programs/edumakers/', link: 'EduMakers' },
+  { place: ar ? 'منشية ناصر، القاهرة' : 'Manshiyat Nasser, Cairo', what: ar ? 'نادي Manshia 2.0 المجتمعي للصُنّاع للأطفال والشباب.' : 'The Manshia 2.0 community maker club for children and youth.', href: '/partners/cases/manshia-youth-innovation/', link: ar ? 'قصة الشراكة' : 'Case study' },
+];
+---
+<Base lang={lang} title={pageTitle} description={t(A.seoDescription || A.hero.lead, lang)} path="/about/" image={HERO} schema={teamSchema}>
+  <section class="page-hero">
+    <HeroBg src={HERO} />
+    <div class="container">
+      <Breadcrumb lang={lang} items={[{ label: L.home, href: '/' }, { label: L.nav_about }]} />
+      <span class="eyebrow">{t(A.hero.eyebrow, lang)}</span>
+      <h1 class="display" style="max-width:17ch">{t(A.hero.title, lang)}</h1>
+      <p class="lead">{t(A.hero.lead, lang)}</p>
+    </div>
+    <div class="stripe-edge" aria-hidden="true"></div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="card card-pad" style="border-top:5px solid var(--red)">
+        <span class="eyebrow">{ar ? 'رؤيتنا' : 'Vision'}</span>
+        <p class="h-md" style="margin:0">{t(A.vision, lang)}</p>
+      </div>
+      <div class="card card-pad" style="border-top:5px solid var(--night)">
+        <span class="eyebrow">{ar ? 'رسالتنا' : 'Mission'}</span>
+        <p class="h-md" style="margin:0">{t(A.mission, lang)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><div>
+        <span class="eyebrow"><span class="diamond"></span>{ar ? 'مبادئنا' : 'Our principles'}</span>
+        <h2 class="h-xl">{ar ? 'إزاي بنفكّر في التعليم' : 'How we think about learning'}</h2>
+      </div></div>
+      <div class="grid grid-3">
+        {A.principles.map((p, i) => (
+          <div class="proj reveal">
+            <span class="k ltr">{idx(i + 1, lang, 2)}</span>
+            <h3>{ar ? p.ar : p.en}</h3>
+            <p>{ar ? p.dar : p.den}</p>
+          </div>
+        ))}
+      </div>
+      <figure class="quote mt-4" style="margin-inline:0">
+        <span class="bar-mark" aria-hidden="true"></span>
+        <blockquote>“{t(A.manifestoQuote, lang)}”</blockquote>
+        <figcaption class="who-q"><b>{ar ? 'بيان صنعة أكاديمي' : 'San3a Academy Manifesto'}</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div>
+        <span class="eyebrow"><span class="diamond"></span>{ar ? 'حكايتنا' : 'Our story'}</span>
+        <h2 class="h-xl">{ar ? 'من مساحة تصنيع لأكاديمية' : 'From a makerspace to an academy'}</h2>
+      </div></div>
+      <ol class="timeline">
+        {A.timeline.map((e) => (
+          <li class="reveal"><span class="y">{ar ? arDigits(e.y) : e.y}</span><p>{ar ? e.ar : e.en}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <StatsBand lang={lang} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div>
+        <span class="eyebrow"><span class="diamond"></span>{ar ? 'جزء من صنعة' : 'Part of San3a'}</span>
+        <h2 class="h-xl">{ar ? 'منظومة واحدة للتصنيع والتعلّم' : 'One ecosystem for making and learning'}</h2>
+        <p class="lead">{ar ? 'صنعة أكاديمي هي الذراع التعليمي لصنعة تك، المؤسسة الاجتماعية اللي بدأت سنة ٢٠١٢ ومعاها فاب لاب إيچيبت وميكر فير القاهرة.' : 'San3a Academy is the education arm of San3a Tech, the social enterprise founded in 2012 that also runs Fab Lab Egypt and Maker Faire Cairo.'}</p>
+      </div></div>
+      <div class="grid grid-3">
+        {A.ecosystem.map((e) => (
+          <div class:list={['card card-pad eco-card', e.self && 'eco-card--self']}>
+            {e.self && <span class="eco-here">{ar ? 'إنت هنا' : 'You are here'}</span>}
+            <h3 class="h-md" style="margin-bottom:2px">{ar && e.ar ? e.ar : e.name}</h3>
+            {ar && e.ar && <p class="muted" lang="en" style="margin-bottom:10px">{e.name}</p>}
+            <p class="mb-0">{ar ? e.dar : e.en}</p>
+            {e.self
+              ? <a class="link-arrow eco-link" href={lp(lang, '/programs/')}>{L.explore_programs} <Icon name="arrow" class="arrow" /></a>
+              : e.url && <a class="link-arrow eco-link" href={e.url} target="_blank" rel="noopener"><span class="ltr">{e.url.replace('https://', '')}</span><span class="sr-only"> ({L.new_tab})</span> <Icon name="arrow" class="arrow" /></a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head"><div>
+        <span class="eyebrow"><span class="diamond"></span>{ar ? 'الفريق' : 'Team'}</span>
+        <h2 class="h-xl">{ar ? 'الناس اللي ورا صنعة أكاديمي' : 'The people behind San3a Academy'}</h2>
+        <p class="lead">{t(A.teamNote, lang)}</p>
+      </div></div>
+      <ul class="team-grid">
+        {A.team.map((m) => (
+          <li class="team-card reveal" id={slugOf(m)}>
+            {m.photo
+              ? <Img class="avatar avatar--photo" src={m.photo} alt={ar ? `صورة ${m.nameAr || m.name}` : `Portrait of ${m.name}`} sizes="112px" width="112" height="112" loading="lazy" />
+              : <span class="avatar" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>}
+            <h3 class="team-name">{ar && m.nameAr ? m.nameAr : m.name}</h3>
+            {ar && m.nameAr && <p class="team-latin" lang="en">{m.name}</p>}
+            <p class="team-role">{t(m.role, lang)}</p>
+            {m.bio && <p class="team-bio">{t(m.bio, lang)}</p>}
+            {m.linkedin && (
+              <a class="team-in" href={m.linkedin} target="_blank" rel="noopener" aria-label={`${ar ? `${m.nameAr || m.name} على لينكدإن` : `${m.name} on LinkedIn`} (${L.new_tab})`}>
+                <Icon name="linkedin" /><span>LinkedIn</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow"><span class="diamond"></span>{ar ? 'زورنا' : 'Visit us'}</span>
+        <h2 class="h-xl">{ar ? 'في قلب المعادي' : 'In the heart of Maadi'}</h2>
+        <p class="lead">{ar ? 'برامجنا بتتعمل في مقر صنعة في المعادي، جنب ماكينات فاب لاب إيچيبت: طابعات ثلاثية الأبعاد، ليزر كاتر، فينيل، CNC، إلكترونيات وخياطة وتطريز.' : 'Our programs run at San3a HQ in Maadi, next to the machines of Fab Lab Egypt: 3D printers, laser cutters, vinyl, CNC milling, an electronics bench, and sewing & embroidery.'}</p>
+        <ul class="info-list mt-3">
+          <li class="info-item"><Icon name="pin" diamond /><div><b>{L.location}</b><a href={site.mapUrl} target="_blank" rel="noopener">{site.address[lang]}<span class="sr-only"> ({L.new_tab})</span></a></div></li>
+          <li class="info-item"><Icon name="mail" diamond /><div><b>{L.email_us}</b><a class="ltr" href={`mailto:${site.email}`}>{site.email}</a></div></li>
+        </ul>
+      </div>
+      <Img class="rounded" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover" src="/images/photos/kids-girls-with-instructor.jpg" alt={ar ? 'طفلتان مبتسمتان تقفان مع مدربتهما بجانب طاولة العمل' : 'Two smiling girls stand with their instructor at the workbench'} sizes="(max-width: 900px) 100vw, 46vw" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section section--alt" id="where">
+    <div class="container">
+      <div class="section-head"><div>
+        <span class="eyebrow"><span class="diamond"></span>{ar ? 'بنعلّم فين' : 'Where we teach'}</span>
+        <h2 class="h-xl">{ar ? 'من المعادي لأسوان' : 'From Maadi to Aswan'}</h2>
+        <p class="lead">{ar ? 'المقر في القاهرة، والبرامج بتوصل لمحافظات تانية مع شركائنا.' : 'Our home is in Cairo; with our partners, our programs reach other governorates.'}</p>
+      </div></div>
+      <ul class="where-grid">
+        {where.map((w) => (
+          <li class="where-item reveal">
+            <Icon name="pin" diamond style="width:44px;height:44px" />
+            <h3>{w.place}</h3>
+            <p>{w.what}</p>
+            <a class="link-arrow" href={lp(lang, w.href)}>{w.link} <Icon name="arrow" class="arrow" /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <CtaBand title={ar ? 'اتعلّم تصنع المستقبل' : 'Learn to make the future'} text={ar ? 'المستقبل مش حاجة نستعد لها وبس. ده حاجة لازم نتعلّم نصنعها.' : 'The future is not something we should only prepare for. It is something we should learn to make.'}>
+        <a class="btn btn-white btn-lg" href={lp(lang, '/programs/')}>{L.explore_programs} <Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn-outline btn-lg" style="color:#fff" href={lp(lang, '/partners/')}>{L.nav_partners}</a>
+      </CtaBand>
+    </div>
+  </section>
+</Base>
+<style>
+  /* Timeline: every entry carries its own line segment + marker, so each row has a line and markers never
+     overlap the row above. Phones get a vertical timeline. The line draws in when the entry is revealed. */
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; row-gap: 44px; }
+  .timeline li { position: relative; padding: 28px 22px 0 0; }
+  :global(html[dir="rtl"]) .timeline li { padding: 28px 0 0 22px; }
+  .timeline li::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--night); transform-origin: left center; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  :global(html[dir="rtl"]) .timeline li::after { transform-origin: right center; }
+  :global(html:not(.no-js)) .timeline li.reveal:not(.is-in)::after { transform: scaleX(0); }
+  .timeline li::before { content: ""; position: absolute; z-index: 1; top: -6px; inset-inline-start: 0; width: 15px; height: 15px; background: var(--red); transform: rotate(45deg); box-shadow: 0 0 0 4px var(--paper); transition: transform .3s; }
+  .timeline li:hover::before { transform: rotate(45deg) scale(1.25); }
+  .timeline .y { display: block; font-family: Montserrat, var(--f-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; color: var(--detail); }
+  .timeline p { margin: 8px 0 0; color: var(--ink-2); font-size: .97rem; line-height: 1.6; }
+  @media (max-width: 1000px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .timeline { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .timeline li, :global(html[dir="rtl"]) .timeline li { padding: 0 0 28px; padding-inline-start: 34px; }
+    .timeline li::after { top: 6px; bottom: 0; left: auto; right: auto; inset-inline-start: 6px; width: 3px; height: auto; transform-origin: center top; }
+    :global(html[dir="rtl"]) .timeline li::after { transform-origin: center top; }
+    :global(html:not(.no-js)) .timeline li.reveal:not(.is-in)::after { transform: scaleY(0); }
+    .timeline li:last-child::after { display: none; }
+    .timeline li::before { top: 6px; inset-inline-start: 0; }
+  }
+  .team-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  @media (max-width: 960px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .team-grid { grid-template-columns: minmax(0, 1fr); } }
+  .team-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 24px 22px; transition: box-shadow .25s, transform .25s; }
+  .team-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+  .team-card::after { content: ""; position: absolute; top: 22px; inset-inline-end: 22px; width: 12px; height: 12px; background: var(--red); transform: rotate(45deg); opacity: .9; }
+  .team-name { font-family: var(--f-sub); font-size: 1.2rem; margin: 16px 0 0; line-height: 1.25; }
+  .team-latin { margin: 2px 0 0; font-size: .85rem; color: var(--ink-3); }
+  .team-role { margin: 6px 0 0; font-weight: 700; color: var(--detail); font-size: .93rem; line-height: 1.4; }
+  .team-bio { margin: 10px 0 0; color: var(--ink-2); font-size: .95rem; line-height: 1.6; }
+  .team-in { margin-top: auto; padding-top: 14px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .92rem; color: var(--ink-2); text-decoration: none; }
+  .team-in:hover { color: var(--red); }
+  .team-in svg { width: 18px; height: 18px; }
+  .team-in:hover span { text-decoration: underline; }
+  .avatar { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; background: var(--blush); color: var(--wine); font-family: Montserrat, sans-serif; font-weight: 800; font-size: 1.6rem; }
+  .avatar--photo { display: block; width: 112px; height: 112px; object-fit: cover; object-position: 50% 30%; box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--accent, var(--red)); }
+  .team-card { scroll-margin-top: calc(var(--header-h, 72px) + 24px); }
+  /* ecosystem: equal cards, the link always at the foot; San3a Academy itself marked "you are here" */
+  .eco-card { position: relative; display: flex; flex-direction: column; border-top: 5px solid var(--night); }
+  .eco-card--self { border-top-color: var(--red); }
+  .eco-here { position: absolute; top: 16px; inset-inline-end: 16px; padding: .25em .7em; border-radius: 999px; background: var(--red); color: #fff; font-size: var(--fs-label); font-weight: 700; }
+  .eco-card--self h3 { padding-inline-end: 96px; }
+  .eco-link { margin-top: auto; padding-top: 14px; }
+  .where-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .where-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; }
+  .where-item h3 { margin: 6px 0 0; font-family: var(--f-sub); font-size: 1.12rem; }
+  .where-item p { margin: 0; color: var(--ink-2); font-size: .95rem; line-height: 1.6; }
+  .where-item .link-arrow { margin-top: auto; padding-top: 6px; }
+  @media (max-width: 1000px) { .where-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .where-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

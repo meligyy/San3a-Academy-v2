@@ -1,0 +1,243 @@
+{
+  "hero": {
+    "eyebrow": {
+      "en": "About San3a Academy",
+      "ar": "عن صنعة أكاديمي"
+    },
+    "title": {
+      "en": "We exist to turn potential into possibility.",
+      "ar": "إحنا موجودين عشان نحوّل الإمكانيات لفرص حقيقية."
+    },
+    "lead": {
+      "en": "San3a Academy is a maker-centered learning academy that helps people learn by making. Through hands-on projects and maker technologies we help children, youth, adults and educators build practical skills, digital fluency and the creative confidence to turn ideas into real solutions.",
+      "ar": "صنعة أكاديمي أكاديمية تعليمية قائمة على التصنيع، بتساعد الناس يتعلموا وهم بيصنعوا. من خلال مشاريع عملية وتكنولوجيا التصنيع، بنساعد الأطفال والشباب والكبار والمدرسين يبنوا مهارات عملية وطلاقة رقمية وثقة إبداعية تخليهم يحوّلوا أفكارهم لحلول حقيقية."
+    }
+  },
+  "seoDescription": {
+    "en": "San3a Academy is a maker-centered learning academy in Maadi, Cairo, helping children, youth, adults and educators learn by making through hands-on projects.",
+    "ar": "صنعة أكاديمي أكاديمية تعليمية قائمة على التصنيع في المعادي بالقاهرة، بتساعد الأطفال والشباب والكبار والمدرسين يتعلموا وهم بيصنعوا من خلال مشاريع عملية."
+  },
+  "vision": {
+    "en": "A regional hub for human-centered, tech-enabled learning that empowers people to innovate and create impact.",
+    "ar": "مركز إقليمي للتعلّم المتمركز حول الإنسان والمدعوم بالتكنولوجيا، بيمكّن الناس يبتكروا ويصنعوا أثر."
+  },
+  "mission": {
+    "en": "Bridging education and human potential through inclusive, hands-on learning that builds skills, confidence and digital fluency.",
+    "ar": "نسد الفجوة بين التعليم وإمكانيات الإنسان من خلال تعلّم عملي وشامل بيبني المهارات والثقة والطلاقة الرقمية."
+  },
+  "manifestoQuote": {
+    "en": "We don’t just teach people how to use technology. We help people become capable of shaping what technology can make possible.",
+    "ar": "إحنا مش بس بنعلّم الناس يستخدموا التكنولوجيا. إحنا بنساعدهم يبقوا قادرين يشكّلوا اللي التكنولوجيا تقدر تعمله."
+  },
+  "principles": [
+    {
+      "en": "We design, we don’t deliver.",
+      "ar": "بنصمّم، مش بنلقّن.",
+      "den": "Every learning experience is intentionally designed — not assembled from what already exists.",
+      "dar": "كل تجربة تعلّم متصممة بقصد — مش متجمّعة من حاجات موجودة."
+    },
+    {
+      "en": "We learn by making.",
+      "ar": "بنتعلّم بالتصنيع.",
+      "den": "Making is not just a teaching technique or a technical skill. It is a way of knowing.",
+      "dar": "التصنيع مش مجرد أسلوب تدريس أو مهارة تقنية. ده طريقة للفهم."
+    },
+    {
+      "en": "We build capability.",
+      "ar": "بنبني القدرة.",
+      "den": "The goal is not to know more. It is to be able to do more — and keep becoming capable of more.",
+      "dar": "الهدف مش إنك تعرف أكتر. الهدف إنك تقدر تعمل أكتر — وتفضل تكبر قدرتك."
+    },
+    {
+      "en": "We prototype education.",
+      "ar": "بنعمل نماذج أولية للتعليم.",
+      "den": "We apply the maker mindset to education itself. Every experience is a prototype; every iteration a chance to learn.",
+      "dar": "بنطبّق عقلية الصانع على التعليم نفسه. كل تجربة نموذج أولي، وكل تحسين فرصة نتعلّم."
+    },
+    {
+      "en": "We learn with people.",
+      "ar": "بنتعلّم مع الناس.",
+      "den": "Community isn’t something that happens after learning. It is part of the learning experience.",
+      "dar": "المجتمع مش حاجة بتيجي بعد التعلّم. هو جزء من تجربة التعلّم."
+    },
+    {
+      "en": "We stay connected to the world.",
+      "ar": "بنفضل متصلين بالعالم.",
+      "den": "We bring the real world into learning, and take learning back into the real world.",
+      "dar": "بندخّل العالم الحقيقي في التعلّم، وبنرجّع التعلّم للعالم الحقيقي."
+    }
+  ],
+  "timeline": [
+    {
+      "y": "2012",
+      "en": "Fab Lab Egypt opens in a garage in Dokki, Cairo, after the 25 January revolution — one of the region’s first Fab Labs.",
+      "ar": "انطلق فاب لاب إيچيبت من جراج في حي الدقي بالقاهرة بعد ثورة ٢٥ يناير، ليصبح من أوائل معامل الفاب لاب في المنطقة."
+    },
+    {
+      "y": "2014",
+      "en": "An alliance with the American Center Cairo (U.S. Embassy) begins, providing a public makerspace and offering “Osta Lab” free to the public — the program that grew into the Maker Diploma.",
+      "ar": "بدأ تحالفنا مع المركز الأمريكي بالقاهرة (التابع للسفارة الأمريكية)، فوفّر مساحة تصنيع مفتوحة للجمهور، وأتاح «أُسطى لاب» مجانًا، وهو البرنامج الذي تطوّر لاحقًا إلى دبلومة الميكر."
+    },
+    {
+      "y": "2015",
+      "en": "Cairo Mini Maker Faire, Egypt’s first Maker Faire, is held at The GrEEK Campus on 7 March. The Maker Diploma launches, with American Center Cairo scholarships.",
+      "ar": "أُقيم «ميكر فير القاهرة المصغّر»، أول ميكر فير في مصر، يوم ٧ مارس في الجريك كامبس. وانطلقت دبلومة الميكر بمنح دراسية من المركز الأمريكي بالقاهرة."
+    },
+    {
+      "y": "2016",
+      "en": "San3a Tech LLC is set up as a social enterprise and the parent company of Fab Lab Egypt. “San3a Academy” first appears as a brand, with its own social media accounts.",
+      "ar": "تأسست شركة صنعة تك (San3a Tech LLC) كمؤسسة اجتماعية وشركة أم لفاب لاب إيچيبت، وظهرت «صنعة أكاديمي» لأول مرة كعلامة لها حساباتها الخاصة على وسائل التواصل الاجتماعي."
+    },
+    {
+      "y": "2017–19",
+      "en": "Fab Lab on Wheels launches with Giza Systems (2017). In 2019 San3a Tech hosts Fab15 in Egypt, the first global Fab Conference held in the Middle East.",
+      "ar": "انطلق «فاب لاب على عجلات» بالتعاون مع جيزة سيستمز عام ٢٠١٧. وفي ٢٠١٩ استضافت صنعة تك مؤتمر Fab15 في مصر، في أول مرة يُعقد فيها المؤتمر العالمي لمعامل الفاب لاب في الشرق الأوسط."
+    },
+    {
+      "y": "2020",
+      "en": "As COVID-19 hits, a dedicated education team forms and restructures our programs. The Maker Diploma moves online, with electronics kits for learners at home.",
+      "ar": "مع جائحة كوفيد-١٩ تشكّل فريق تعليمي متخصص أعاد هيكلة برامجنا، وتحوّلت دبلومة الميكر إلى الدراسة عن بُعد مع أطقم إلكترونيات يعمل عليها المتعلمون من بيوتهم."
+    },
+    {
+      "y": "2021",
+      "en": "The Maker Diploma goes hybrid, roughly half in the lab and half online, with Summer and Winter rounds. Orange Egypt scholarships (2021–22) fund seats in Cairo, Mansoura and Zagazig.",
+      "ar": "أصبحت دبلومة الميكر هجينة، نصفها تقريبًا في المعمل ونصفها عبر الإنترنت، بدورتين كل عام: صيفية وشتوية. وموّلت منح أورنج مصر (٢٠٢١–٢٠٢٢) مقاعد في القاهرة والمنصورة والزقازيق."
+    },
+    {
+      "y": "2022",
+      "en": "Girls Make launches, funded by Chevron: a free summer program that helps girls pursue STEM through making and digital fabrication. Its first cycle graduates 47 girls.",
+      "ar": "انطلق برنامج Girls Make بتمويل من شيفرون: برنامج صيفي مجاني يساعد الفتيات على خوض مجالات STEM عبر الصنع والتصنيع الرقمي. وتخرّجت ٤٧ فتاة في دورته الأولى."
+    },
+    {
+      "y": "2023",
+      "en": "On 1 January, San3a Academy officially becomes its own brand within San3a Tech, with its own business model and finances. Maker Diploma applications pass 1,000 that year.",
+      "ar": "في الأول من يناير أصبحت صنعة أكاديمي رسميًا علامة قائمة بذاتها ضمن صنعة تك، بنموذج عمل وحسابات مالية خاصة بها. وفي العام نفسه تجاوزت طلبات الالتحاق بدبلومة الميكر ١٬٠٠٠ طلب."
+    },
+    {
+      "y": "2024",
+      "en": "In January, CREACT4MED selects the Maker Diploma as one of its Best Practices under the theme of cultural entrepreneurship, ecosystem enablement and regional cooperation.",
+      "ar": "في يناير اختارت CREACT4MED دبلومة الميكر ضمن أفضل الممارسات في محور ريادة الأعمال الثقافية وتمكين منظومات الريادة والتعاون الإقليمي."
+    },
+    {
+      "y": "2025",
+      "en": "Maker Faire Cairo holds its 10th edition in April. Nur Tech starts in September: a three-year project supported by the Drosos Foundation to develop STEAM education in Cairo and Aswan.",
+      "ar": "أُقيمت النسخة العاشرة من ميكر فير القاهرة في أبريل. وفي سبتمبر انطلق مشروع «نور تك»، وهو مشروع يمتد ثلاث سنوات بدعم من مؤسسة دروسوس لتطوير تعليم STEAM في القاهرة وأسوان."
+    },
+    {
+      "y": "2026",
+      "en": "Learning Studios for kids, the Maker Diploma’s UFE Edition, and Physical AI, ESP32 and CAD courses launch. Girls Make completes its fifth cycle; the first EduMakers cohort graduates.",
+      "ar": "انطلقت ستوديوهات التعلّم للأطفال، ونسخة دبلومة الميكر في الجامعة الفرنسية في مصر (UFE)، ودورات الذكاء الاصطناعي التطبيقي (Physical AI) وESP32 وCAD. وأكمل برنامج Girls Make دورته الخامسة، وتخرّجت أول دفعة من دبلومة EduMakers."
+    }
+  ],
+  "ecosystem": [
+    {
+      "name": "San3a Academy",
+      "ar": "صنعة أكاديمي",
+      "en": "Structured, hands-on learning for kids, youth and educators.",
+      "dar": "تعلّم عملي ومنظم للأطفال والشباب والمدرسين.",
+      "self": true
+    },
+    {
+      "name": "Fab Lab Egypt",
+      "ar": "فاب لاب إيچيبت",
+      "en": "The open makerspace and fabrication studio where our learners build — since 2012.",
+      "dar": "مساحة التصنيع المفتوحة واستوديو التصنيع اللي متعلمينا بيبنوا فيه — من ٢٠١٢.",
+      "url": "https://fablabegypt.com"
+    },
+    {
+      "name": "Maker Faire Cairo",
+      "ar": "ميكر فير القاهرة",
+      "en": "A yearly family festival of making and invention, held since 2015.",
+      "dar": "مهرجان سنوي للعائلات عن التصنيع والاختراع، بيتعمل من ٢٠١٥."
+    }
+  ],
+  "team": [
+    {
+      "name": "Omar Essafty",
+      "nameAr": "عمر الصفطي",
+      "role": {
+        "en": "Co-Founder & CEO, San3a Tech",
+        "ar": "شريك مؤسس والرئيس التنفيذي، صنعة تك"
+      },
+      "bio": {
+        "en": "Omar has helped build Fab Lab Egypt since 2012 and now leads strategy and partnerships across San3a Academy and its sister brands. He initiated Girls Make in 2022 and has led Maker Faire Cairo since 2015.",
+        "ar": "يُسهم عمر في بناء فاب لاب إيچيبت منذ عام ٢٠١٢، ويقود اليوم الاستراتيجية والشراكات في صنعة أكاديمي وسائر علامات صنعة تك. أطلق برنامج Girls Make عام ٢٠٢٢، ويقود ميكر فير القاهرة منذ عام ٢٠١٥."
+      },
+      "linkedin": "https://www.linkedin.com/in/essaftyomar/",
+      "photo": "/images/team/omar-essafty.jpg"
+    },
+    {
+      "name": "Lamiaa Nail",
+      "nameAr": "لمياء نائل",
+      "role": {
+        "en": "Education Manager",
+        "ar": "مديرة التعليم"
+      },
+      "bio": {
+        "en": "Lamiaa leads the education team that designs and develops San3a Academy's programs, including the Maker Diploma and Girls Make. A Maker Diploma alumna herself, she also co-founded Arab Science Week.",
+        "ar": "تقود لمياء فريق التعليم الذي يصمّم ويطوّر برامج صنعة أكاديمي، ومنها دبلومة الميكر وبرنامج Girls Make. وهي نفسها من خريجات دبلومة الميكر، كما شاركت في تأسيس أسبوع العلوم العربي."
+      },
+      "linkedin": "https://www.linkedin.com/in/lamiaa-nail/",
+      "photo": "/images/team/lamiaa-nail.jpg"
+    },
+    {
+      "name": "Mohamed Meligy",
+      "nameAr": "محمد المليجي",
+      "role": {
+        "en": "Marketing & Communications Manager",
+        "ar": "مدير التسويق والاتصال"
+      },
+      "bio": {
+        "en": "Mohamed leads marketing and communications for San3a Academy and Fab Lab Egypt, from Maker Diploma and EduMakers campaigns to the ongoing rebrand and this website. He joined San3a Tech in 2026.",
+        "ar": "يقود محمد التسويق والاتصال في صنعة أكاديمي وفاب لاب إيچيبت، من حملات دبلومة الميكر وبرنامج EduMakers إلى مشروع تجديد الهوية الجاري وهذا الموقع. انضم إلى صنعة تك عام ٢٠٢٦."
+      },
+      "linkedin": "https://www.linkedin.com/in/meligyy/",
+      "photo": "/images/team/mohamed-meligy.jpg"
+    },
+    {
+      "name": "Ahmad Saeed",
+      "nameAr": "أحمد سعيد",
+      "role": {
+        "en": "Technical Development Manager",
+        "ar": "مدير التطوير التقني"
+      },
+      "bio": {
+        "en": "Ahmad is a mechatronics engineer who leads the technical teams at San3a Tech and Fab Lab Egypt. He co-developed and led the Maker Diploma, co-founded Fab Lab Zagazig, and is a local Fab Academy instructor.",
+        "ar": "أحمد مهندس ميكاترونيكس يقود الفرق التقنية في صنعة تك وفاب لاب إيچيبت. شارك في تطوير دبلومة الميكر وتولّى قيادتها، وشارك في تأسيس فاب لاب الزقازيق، ويعمل مدرّبًا محليًا في برنامج Fab Academy."
+      },
+      "linkedin": "https://www.linkedin.com/in/ahmadsaaed/",
+      "photo": "/images/team/ahmad-saeed.jpg"
+    },
+    {
+      "name": "Ahmed Ibrahim",
+      "nameAr": "أحمد إبراهيم",
+      "role": {
+        "en": "Education Lead",
+        "ar": "قائد التعليم"
+      },
+      "bio": {
+        "en": "Ahmed joined San3a Tech in 2019 as a Maker Diploma lead instructor and now shapes curriculum and teaching across our upskilling programs. A Fab Academy graduate, he created the open-source CairoDuino board and Cairo Mini 3D printer.",
+        "ar": "انضم أحمد إلى صنعة تك عام ٢٠١٩ مدربًا رئيسيًا في دبلومة الميكر، ويرسم اليوم ملامح المناهج وأساليب التدريس في برامجنا لتطوير المهارات. وهو خريج Fab Academy، وابتكر لوحة CairoDuino وطابعة Cairo Mini ثلاثية الأبعاد مفتوحتَي المصدر."
+      },
+      "linkedin": "https://www.linkedin.com/in/ahmedibrrahim/",
+      "photo": "/images/team/ahmed-ibrahim.jpg"
+    },
+    {
+      "name": "Nayera Eltayeb",
+      "nameAr": "نيرة الطيب",
+      "role": {
+        "en": "Creative & Community Officer",
+        "ar": "مسؤولة الإبداع والمجتمع"
+      },
+      "bio": {
+        "en": "Nayera shapes how San3a Academy looks and sounds, leading its creative direction, content and community building. She led Maker Faire Cairo's marketing through its 10th edition and wrote about it for Make: magazine.",
+        "ar": "تصوغ نيرة صورة صنعة أكاديمي ونبرة صوتها، فتقود التوجيه الإبداعي والمحتوى وبناء المجتمع. قادت تسويق ميكر فير القاهرة وصولًا إلى نسخته العاشرة، وكتبت عنها في مجلة Make."
+      },
+      "photo": "/images/team/nayera-eltayeb.jpg"
+    }
+  ],
+  "teamNote": {
+    "en": "Our core team of 10+ full-timers works with 40+ project-based instructors and coordinators — many of them our own alumni.",
+    "ar": "فريقنا الأساسي (أكتر من ١٠ متفرغين) بيشتغل مع أكتر من ٤٠ مدرب ومنسق على مستوى المشاريع — وكتير منهم خريجين من برامجنا."
+  }
+}

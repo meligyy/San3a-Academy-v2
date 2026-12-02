@@ -1,0 +1,83 @@
+---
+// The on-page path for organisations (/partners/#enquire). Every partner CTA on the site points here.
+// The main action opens the Tally partnership form as a popup on the page (site.js, [data-tally-popup]);
+// without JS the same link opens the form in a new tab. WhatsApp and email stay as quick alternatives,
+// and without a form id the pre-filled email takes the main slot.
+import Icon from './Icon.astro';
+import CopyText from './CopyText.astro';
+import { lp } from '../lib/url.js';
+import { site } from '../data/site.js';
+import { waHref } from '../lib/wa.js';
+interface Props { lang: 'en' | 'ar'; id?: string }
+const { lang, id = 'enquire' } = Astro.props;
+const ar = lang === 'ar';
+const pf = site.tally && site.tally.partner;
+const formId = pf ? (typeof pf === 'string' ? pf : pf[lang] || pf.en) : null;
+const asks = ar
+  ? ['مؤسستك ودورك فيها', 'عايزين تعملوا إيه: تدريب لفريقكم، أو يوم لفريقكم في فاب لاب إيچيبت، أو رعاية مقاعد أو برنامج، أو توظيف خريجين، أو تدريب مدرسين، أو إنشاء معمل تصنيع', 'لمين: كام شخص، وفين', 'التوقيت اللي في دماغكم والميزانية التقريبية']
+  : ['Your organisation and your role', 'What you’d like to do: train your team, plan a team day at Fab Lab Egypt, sponsor seats or a program, hire graduates, train educators or build a makerspace', 'Who it’s for: how many people, and where', 'Your timeline and a rough budget'];
+const subject = ar ? 'شراكة مع صنعة أكاديمي' : 'Partnership with San3a Academy';
+const body = (ar ? 'أهلًا فريق الشراكات،\n\n' : 'Hello partnerships team,\n\n') + asks.map((a) => `${a}:\n`).join('\n');
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+---
+<section id={id} class="section section--tight enquire-sec" aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <div class="enquire">
+      <div class="enquire-copy">
+        <span class="eyebrow"><span class="diamond"></span>{ar ? 'للمؤسسات والجهات المانحة' : 'For organisations and funders'}</span>
+        <h2 class="h-xl" id={`${id}-title`}>{ar ? 'احكيلنا عايزين تبنوا إيه' : 'Tell us what you’d like to build'}</h2>
+        <p class="lead">{formId ? (ar ? 'املأ استمارة قصيرة عن مؤسستك واللي عايزين تعملوه معانا، وفريق الشراكات هيرجعلك خلال يومين عمل بالخطوات الجاية.' : 'Fill in a short form about your organisation and what you’d like to do with us. Our partnerships team replies within two working days with next steps.') : (ar ? 'ابعت لفريق الشراكات نبذة قصيرة، وهنرجعلك خلال يومين عمل بالخطوات الجاية.' : 'Send our partnerships team a short note. We reply within two working days with next steps.')}</p>
+        <p class="enquire-asks-t">{formId ? (ar ? 'الاستمارة بتسأل عن:' : 'The form asks about:') : (ar ? 'يساعدنا لو كتبت:' : 'It helps to include:')}</p>
+        <ul class="enquire-asks">{asks.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div class="enquire-card">
+        {formId ? (
+          <>
+            <a class="btn btn-primary btn-lg enquire-btn" href={`https://tally.so/r/${formId}?lang=${lang}&source=partners`} target="_blank" rel="noopener" data-tally-popup={formId} data-source="partner_enquiry" data-track="partner_click">{ar ? 'املأ استمارة الشراكة' : 'Fill in the partnership form'} <Icon name="arrow" class="arrow" /></a>
+            <p class="enquire-note">{ar ? 'حوالي دقيقتين، وبتتفتح هنا في الصفحة.' : 'About two minutes. It opens right here on the page.'}</p>
+          </>
+        ) : (
+          <>
+            <a class="btn btn-primary btn-lg enquire-btn" href={mail} data-track="partner_click"><Icon name="mail" style="width:20px;height:20px" />{ar ? 'ابعت لفريق الشراكات' : 'Email the partnerships team'}</a>
+            <p class="enquire-note">{ar ? 'بيفتح رسالة جاهزة فيها الأسئلة دي في برنامج الإيميل عندك.' : 'Opens a ready-made email with these questions in your mail app.'}</p>
+          </>
+        )}
+        {site.whatsapp && <a class="btn btn-wa enquire-wa" href={waHref(lang, ar ? 'شراكة مع صنعة أكاديمي' : 'a partnership with San3a Academy')} target="_blank" rel="noopener" data-track="partner_whatsapp"><Icon name="whatsapp" />{ar ? 'أو كلّمنا على واتساب' : 'Or chat with us on WhatsApp'}<span class="sr-only"> ({ar ? 'بيفتح في تبويب جديد' : 'opens in a new tab'})</span></a>}
+        <div class="enquire-direct">
+          <span class="enquire-label">{ar ? 'أو ابعت من أي إيميل على:' : 'Or write from any inbox to:'}</span>
+          <div class="enquire-mail">
+            <a class="ltr" href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`} data-track="partner_email">{site.email}</a>
+            <CopyText text={site.email} lang={lang} track="partner_copy_email" />
+          </div>
+        </div>
+        <p class="enquire-learner">{ar ? 'عايز تشترك في برنامج بنفسك؟' : 'Looking to join a program yourself?'} <a href={lp(lang, '/programs/')}>{ar ? 'شوف البرامج' : 'See our programs'}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .enquire { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(20px, 3vw, 40px); align-items: center; border-radius: var(--radius-lg); padding: clamp(24px, 4.5vw, 56px); color: #fff; background: var(--stripes); }
+  /* RTL: the stripes run the other way, so the copy always sits on the dark end (as in .cta-band) */
+  :global(html[dir="rtl"]) .enquire { background: linear-gradient(-90deg, var(--s1) 0 12.5%, var(--s2) 12.5% 25%, var(--s3) 25% 37.5%, var(--s4) 37.5% 50%, var(--s5) 50% 62.5%, var(--s6) 62.5% 75%, var(--s7) 75% 87.5%, var(--s8) 87.5% 100%); }
+  .enquire .eyebrow { color: #fff; }
+  .enquire h2 { color: #fff; margin: 0 0 12px; }
+  .enquire .lead { color: var(--on-dark); }
+  .enquire-asks-t { margin: 18px 0 8px; font-weight: 700; color: #fff; }
+  .enquire-asks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .enquire-asks li { position: relative; padding-inline-start: 22px; color: var(--on-dark); line-height: 1.5; }
+  .enquire-asks li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .55em; width: 8px; height: 8px; background: #fff; transform: rotate(45deg); }
+  .enquire-card { background: #fff; color: var(--ink); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px); box-shadow: 0 24px 50px -24px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 12px; }
+  .enquire-btn { width: 100%; white-space: normal; text-align: center; }
+  .enquire-note { margin: 0; font-size: .88rem; color: var(--ink-3); }
+  .enquire-direct { border-top: 1px solid var(--line-2); padding-top: 14px; display: grid; gap: 8px; }
+  .enquire-label { font-size: .9rem; color: var(--ink-2); font-weight: 600; }
+  .enquire-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .enquire-mail a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--red); font-size: 1.08rem; overflow-wrap: anywhere; }
+  .enquire-wa { width: 100%; white-space: normal; text-align: center; }
+  .enquire-btn .arrow { flex: none; }
+  :global(html[dir="rtl"]) .enquire-btn .arrow { transform: scaleX(-1); }
+  .enquire-learner { margin: 4px 0 0; font-size: .9rem; color: var(--ink-3); }
+  .enquire-learner a { color: var(--ink-2); font-weight: 700; }
+  @media (max-width: 860px) { .enquire { grid-template-columns: minmax(0, 1fr); } }
+</style>

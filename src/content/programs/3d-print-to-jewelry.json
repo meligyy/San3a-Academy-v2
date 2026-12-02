@@ -1,0 +1,288 @@
+{
+  "slug": "3d-print-to-jewelry",
+  "order": 7,
+  "published": true,
+  "featured": false,
+  "audience": "youth",
+  "type": "workshop",
+  "format": "inperson",
+  "status": "rolling",
+  "commercial": true,
+  "liveKey": "3d-print-to-jewelry",
+  "image": "/images/photos/bc-jewelry-learners-ring-mandrel.jpg",
+  "tally": {
+    "form": "bootcamps",
+    "product": "From 3D Print to Jewelry - من طباعة النموذج لسبك قطعة حُلي في يومين : ورشة بالتعاون مع فاب لاب مصر ومصمم المجوهرات زيد دعبس"
+  },
+  "related": [
+    "cad-digital-fabrication",
+    "maker-diploma"
+  ],
+  "en": {
+    "title": "From 3D Print to Jewelry",
+    "h1Desc": "2-day 3D printing & metal casting workshop in Cairo",
+    "short": "A 2-day workshop with Fab Lab Egypt and jewelry designer Zaid De3bs: resin-print a 3D model, cast it in metal and finish your own jewelry piece.",
+    "seoTitle": "3D Print to Jewelry Workshop in Cairo | San3a Academy",
+    "seoDescription": "Take a 3D model from resin printing to sand casting and polishing in a 2-day workshop with Fab Lab Egypt and jewelry designer Zaid De3bs in Cairo.",
+    "tagline": "From a printed model to a cast jewelry piece in two days.",
+    "summary": "A hands-on 2-day workshop that follows the whole path from a digital 3D model to a finished metal piece: high-detail resin 3D printing on day one, sand casting and bench finishing on day two. With jewelry designer Zaid De3bs, a Maker Diploma graduate, in collaboration with Fab Lab Egypt.",
+    "imageAlt": "Two learners bending wire around a ring mandrel at an outdoor jewelry workshop table.",
+    "duration": "2 days · about 4 hours a day",
+    "price": "4,700 EGP",
+    "level": "Introductory workshop",
+    "location": "Fab Lab Egypt, Maadi, Cairo",
+    "priceNote": "Instalments are available. Your advisor sends the payment options when you register.",
+    "overviewTitle": "From a digital model to metal in your hands",
+    "overview": "<p>This workshop walks you through the whole jewelry-making pipeline with digital fabrication. On day one you prepare a 3D file, slice it and print it on an MSLA resin printer at 0.05 mm layers, then wash and UV-cure the print. On day two you move to the bench: you make a sand mold, pour molten metal, cut the sprue, and file, buff and polish your piece.</p><p>The goal is that you can navigate the pipeline on your own — taking a digital 3D model and turning it into a physical, market-ready piece of metal jewelry — with insights on turning your designs into products.</p><p>We deliver the workshop together with jewelry designer and business owner Zaid De3bs, a Maker Diploma graduate, in collaboration with Fab Lab Egypt.</p>",
+    "learn": [
+      "Prepare a 3D model for printing: file preparation and slicing",
+      "Print high-detail models on an MSLA resin 3D printer at 0.05 mm layers",
+      "Wash and UV-cure resin prints",
+      "Make a sand mold and pour molten metal to cast your piece",
+      "Cut the sprue, then file, buff and polish your piece at the bench",
+      "Insights on taking a piece from prototype to product"
+    ],
+    "skills": [
+      "3D file preparation",
+      "Slicing",
+      "MSLA resin 3D printing",
+      "Washing & UV curing",
+      "Sand casting",
+      "Metal finishing",
+      "Productization"
+    ],
+    "syllabusTitle": "2 days, from a digital model to metal",
+    "syllabusLead": "Two hands-on sessions of about 4 hours each: digital fabrication and resin printing on day one, casting and finishing on day two.",
+    "modules": [
+      {
+        "n": 1,
+        "title": "Digital fabrication & resin 3D printing",
+        "meta": "Day 1 · about 4 hours",
+        "summary": "Turn a digital 3D model into a high-detail printed model.",
+        "topics": [
+          "Preparing the 3D file and slicing it",
+          "Printing on an MSLA resin printer at 0.05 mm layers",
+          "Washing and UV-curing the print"
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Sand casting & bench finishing",
+        "meta": "Day 2 · about 4 hours",
+        "summary": "Cast your piece in metal and finish it by hand.",
+        "topics": [
+          "Making sand molds",
+          "Pouring molten metal",
+          "Cutting the sprue",
+          "Filing, buffing and polishing"
+        ]
+      }
+    ],
+    "projectsTitle": "What you’ll make",
+    "projects": [
+      {
+        "title": "A cast metal jewelry piece",
+        "body": "Take a digital 3D model through resin printing, sand casting and bench finishing to a finished piece of metal jewelry."
+      }
+    ],
+    "whoFor": [
+      "Fine-arts and applied-arts students",
+      "Product-design students and designers",
+      "Jewelry makers who want to bring 3D printing and digital fabrication into their work",
+      "Makers and hobbyists curious about casting in metal"
+    ],
+    "fees": {
+      "title": "Fees & booking",
+      "body": "Your seat is confirmed once payment is received.",
+      "items": [
+        "Two hands-on sessions with jewelry designer Zaid De3bs, in collaboration with Fab Lab Egypt",
+        "The full path in one workshop: resin 3D printing, sand casting and finishing",
+        "Pay by online payment link, InstaPay, Vodafone Cash or bank transfer"
+      ]
+    },
+    "applyTitle": "Book your seat in the workshop",
+    "applyLead": "The form takes two minutes. An advisor calls you within 24 hours to answer your questions, then sends you the workshop dates, venue and fees on WhatsApp — you only pay once you’ve decided.",
+    "applySteps": [
+      {
+        "title": "Fill in the form",
+        "body": "Tell us a little about you and how to reach you — the workshop is already selected for you."
+      },
+      {
+        "title": "Talk to our team",
+        "body": "An advisor calls you within 24 hours to answer your questions."
+      },
+      {
+        "title": "Get the details on WhatsApp",
+        "body": "Workshop dates, venue, fees and payment options."
+      },
+      {
+        "title": "Confirm your seat",
+        "body": "Pay by online payment link, InstaPay, Vodafone Cash or bank transfer and send us the confirmation."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need experience?",
+        "a": "It is an introductory workshop on the fundamentals of jewelry making with digital fabrication, and most of our bootcamps and workshops need no prior experience. Tell us your background in the form and our team will confirm it’s right for you."
+      },
+      {
+        "q": "What happens on each day?",
+        "a": "Day one is digital fabrication: you prepare and slice a 3D file, print it on an MSLA resin printer at 0.05 mm layers, then wash and UV-cure it. Day two is casting and finishing: you make a sand mold, pour molten metal, cut the sprue, and file, buff and polish your piece."
+      },
+      {
+        "q": "Who teaches the workshop?",
+        "a": "Jewelry designer and business owner Zaid De3bs, a Maker Diploma graduate (Summer 2023), delivers it together with the San3a Academy team, in collaboration with Fab Lab Egypt."
+      },
+      {
+        "q": "Where does it take place?",
+        "a": "In Cairo, with Fab Lab Egypt in Maadi (Villa 35, 100 St.). Some sessions may be held at a partner venue — our team confirms the venue together with your workshop dates."
+      },
+      {
+        "q": "When is the next workshop?",
+        "a": "Fill in the form and our team sends you the next workshop dates on WhatsApp."
+      },
+      {
+        "q": "How do I register and pay?",
+        "a": "Fill in the short form on this page. An advisor calls you within 24 hours, then sends you the dates, fees and payment options on WhatsApp. You can pay by online payment link, InstaPay, Vodafone Cash or bank transfer."
+      },
+      {
+        "q": "What can I take next?",
+        "a": "Want to design your own models from scratch? <a href=\"../cad-digital-fabrication/\">CAD & Digital Fabrication</a> teaches you to design in Fusion 360 and make your designs with the laser cutter and the 3D printer."
+      }
+    ]
+  },
+  "ar": {
+    "title": "من الطباعة ثلاثية الأبعاد للمجوهرات",
+    "h1Desc": "ورشة يومين في الطباعة ثلاثية الأبعاد وسبك المعادن في القاهرة",
+    "short": "ورشة يومين مع فاب لاب إيچيبت ومصمم المجوهرات زيد دعبس: اطبع نموذج ثلاثي الأبعاد بالريزن، واسبكه معدن، وشطّب قطعة الحُلي بتاعتك بنفسك.",
+    "seoTitle": "ورشة من الطباعة ثلاثية الأبعاد للمجوهرات | صنعة أكاديمي",
+    "seoDescription": "خُد موديل ثلاثي الأبعاد من الطباعة بالريزن للسبك في الرمل والتلميع، في ورشة يومين مع فاب لاب إيچيبت ومصمم المجوهرات زيد دعبس في القاهرة.",
+    "tagline": "من طباعة النموذج لسبك قطعة حُلي في يومين.",
+    "summary": "ورشة عملية يومين بتمشي معاك الطريق كله من موديل ثلاثي الأبعاد على الكمبيوتر لقطعة معدن جاهزة: طباعة ثلاثية الأبعاد بالريزن بتفاصيل دقيقة في اليوم الأول، وسبك في الرمل وتشطيب يدوي في اليوم التاني. مع مصمم المجوهرات زيد دعبس، خريج دبلومة الميكر، بالتعاون مع فاب لاب إيچيبت.",
+    "imageAlt": "متعلمتان تشكّلان السلك حول قالب الخواتم على طاولة ورشة المجوهرات في الهواء الطلق.",
+    "duration": "يومين، حوالي ٤ ساعات في اليوم",
+    "price": "٤٬٧٠٠ جنيه",
+    "level": "ورشة تمهيدية",
+    "location": "فاب لاب إيچيبت، المعادي، القاهرة",
+    "priceNote": "فيه تقسيط، والمستشار بيبعتلك طرق الدفع لما تسجّل.",
+    "overviewTitle": "من موديل على الشاشة لمعدن في إيدك",
+    "overview": "<p>الورشة دي بتمشّيك في خطوات صناعة الحُلي كلها بالتصنيع الرقمي. في اليوم الأول بتجهّز ملف ثلاثي الأبعاد، وتعمله Slicing، وتطبعه على طابعة ريزن MSLA بطبقات سُمكها ٠٫٠٥ مم، وبعدين تغسله وتعالجه بالأشعة فوق البنفسجية (UV). في اليوم التاني بتنقل للبنش: تعمل قالب رمل، وتصب المعدن المنصهر، وتقص المصبّ، وتشطّب قطعتك بالمبرد وتنعّمها وتلمّعها.</p><p>الهدف إنك تقدر تمشي في الطريق ده لوحدك — تاخد موديل ثلاثي الأبعاد على الكمبيوتر وتحوّله لقطعة حُلي معدن حقيقية جاهزة للسوق — ومعاها أفكار عملية عن تحويل تصميماتك لمنتجات.</p><p>الورشة بيقدّمها معانا مصمم المجوهرات زيد دعبس، صاحب مشروع مجوهرات وخريج دبلومة الميكر، بالتعاون مع فاب لاب إيچيبت.</p>",
+    "learn": [
+      "تجهّز موديل ثلاثي الأبعاد للطباعة: تجهيز الملف والـSlicing",
+      "تطبع نماذج بتفاصيل دقيقة على طابعة ريزن MSLA بطبقات ٠٫٠٥ مم",
+      "تغسل مطبوعات الريزن وتعالجها بالـUV",
+      "تعمل قالب رمل وتصب المعدن المنصهر علشان تسبك قطعتك",
+      "تقص المصبّ، وبعدين تشطّب قطعتك على البنش بالمبرد وتنعّمها وتلمّعها",
+      "أفكار عملية عن نقل القطعة من نموذج لمنتج"
+    ],
+    "skills": [
+      "تجهيز ملفات 3D",
+      "Slicing",
+      "الطباعة بالريزن MSLA",
+      "الغسيل والمعالجة بالـUV",
+      "السبك في الرمل",
+      "تشطيب المعادن",
+      "تحويل التصميم لمنتج"
+    ],
+    "syllabusTitle": "يومين، من موديل رقمي لمعدن",
+    "syllabusLead": "سيشنين عمليين، كل واحدة حوالي ٤ ساعات: التصنيع الرقمي والطباعة بالريزن في اليوم الأول، والسبك والتشطيب في اليوم التاني.",
+    "modules": [
+      {
+        "n": 1,
+        "title": "التصنيع الرقمي والطباعة ثلاثية الأبعاد بالريزن",
+        "meta": "اليوم الأول، حوالي ٤ ساعات",
+        "summary": "حوّل موديل ثلاثي الأبعاد على الكمبيوتر لنموذج مطبوع بتفاصيل دقيقة.",
+        "topics": [
+          "تجهيز الملف ثلاثي الأبعاد وعمل الـSlicing",
+          "الطباعة على طابعة ريزن MSLA بطبقات ٠٫٠٥ مم",
+          "غسيل المطبوعة ومعالجتها بالـUV"
+        ]
+      },
+      {
+        "n": 2,
+        "title": "السبك في الرمل والتشطيب على البنش",
+        "meta": "اليوم التاني، حوالي ٤ ساعات",
+        "summary": "اسبك قطعتك معدن وشطّبها بإيدك.",
+        "topics": [
+          "عمل قوالب الرمل",
+          "صب المعدن المنصهر",
+          "قص المصبّ",
+          "الشغل بالمبرد والتنعيم والتلميع"
+        ]
+      }
+    ],
+    "projectsTitle": "هتعمل إيه",
+    "projects": [
+      {
+        "title": "قطعة حُلي معدن مسبوكة",
+        "body": "خُد موديل ثلاثي الأبعاد من الطباعة بالريزن للسبك في الرمل والتشطيب على البنش، لحد ما يبقى قطعة حُلي معدن جاهزة."
+      }
+    ],
+    "whoFor": [
+      "طلبة الفنون الجميلة والفنون التطبيقية",
+      "طلبة ومصممين المنتجات",
+      "صُنّاع مجوهرات عايزين يدخّلوا الطباعة ثلاثية الأبعاد والتصنيع الرقمي في شغلهم",
+      "صُنّاع وهواة عندهم فضول يجرّبوا سبك المعادن"
+    ],
+    "fees": {
+      "title": "الرسوم والحجز",
+      "body": "مكانك بيتأكد أول ما الدفع يوصل.",
+      "items": [
+        "سيشنين عمليين مع مصمم المجوهرات زيد دعبس، بالتعاون مع فاب لاب إيچيبت",
+        "الطريق كله في ورشة واحدة: طباعة بالريزن وسبك وتشطيب",
+        "الدفع بلينك دفع أونلاين أو InstaPay أو فودافون كاش أو تحويل بنكي"
+      ]
+    },
+    "applyTitle": "احجز مكانك في الورشة",
+    "applyLead": "الاستمارة بتاخد دقيقتين. مستشار من فريقنا هيكلمك خلال ٢٤ ساعة يجاوب على أسئلتك، وبعدها يبعتلك مواعيد الورشة ومكانها ورسومها على واتساب — ومش هتدفع غير لما تقرر.",
+    "applySteps": [
+      {
+        "title": "املأ الاستمارة",
+        "body": "قولنا عنك شوية وإزاي نوصلك — والورشة متحددة لك جاهزة."
+      },
+      {
+        "title": "اتكلم مع فريقنا",
+        "body": "مستشار من فريقنا هيكلمك خلال ٢٤ ساعة يجاوب على أسئلتك."
+      },
+      {
+        "title": "التفاصيل على واتساب",
+        "body": "مواعيد الورشة ومكانها والرسوم وطرق الدفع."
+      },
+      {
+        "title": "أكّد مكانك",
+        "body": "ادفع بلينك دفع أونلاين أو InstaPay أو فودافون كاش أو تحويل بنكي وابعتلنا صورة التأكيد."
+      }
+    ],
+    "faq": [
+      {
+        "q": "محتاج خبرة قبل كده؟",
+        "a": "دي ورشة تمهيدية في أساسيات صناعة الحُلي بالتصنيع الرقمي، وأغلب معسكراتنا وورشنا مش محتاجة خبرة مسبقة. اكتب خلفيتك في الاستمارة وفريقنا هيأكد معاك إن الورشة مناسبة ليك."
+      },
+      {
+        "q": "بيحصل إيه في كل يوم؟",
+        "a": "اليوم الأول تصنيع رقمي: بتجهّز ملف ثلاثي الأبعاد وتعمله Slicing، وتطبعه على طابعة ريزن MSLA بطبقات ٠٫٠٥ مم، وبعدين تغسله وتعالجه بالـUV. اليوم التاني سبك وتشطيب: بتعمل قالب رمل، وتصب المعدن المنصهر، وتقص المصبّ، وتشطّب قطعتك بالمبرد وتنعّمها وتلمّعها."
+      },
+      {
+        "q": "مين اللي بيقدّم الورشة؟",
+        "a": "مصمم المجوهرات زيد دعبس، صاحب مشروع مجوهرات وخريج دبلومة الميكر (صيف ٢٠٢٣)، بيقدّمها مع فريق صنعة أكاديمي، بالتعاون مع فاب لاب إيچيبت."
+      },
+      {
+        "q": "الورشة بتتعمل فين؟",
+        "a": "في القاهرة، مع فاب لاب إيچيبت في المعادي (فيلا ٣٥، شارع ١٠٠). ممكن بعض السيشنز تتعمل في مكان شريك — وفريقنا بيأكدلك المكان مع مواعيد الورشة."
+      },
+      {
+        "q": "الورشة الجاية امتى؟",
+        "a": "املأ الاستمارة وفريقنا هيبعتلك مواعيد الورشة الجاية على واتساب."
+      },
+      {
+        "q": "أسجّل وأدفع إزاي؟",
+        "a": "املأ الاستمارة القصيرة في الصفحة دي. مستشار من فريقنا هيكلمك خلال ٢٤ ساعة، وبعدها يبعتلك المواعيد والرسوم وطرق الدفع على واتساب. تقدر تدفع بلينك دفع أونلاين أو InstaPay أو فودافون كاش أو تحويل بنكي."
+      },
+      {
+        "q": "أتعلم إيه بعد كده؟",
+        "a": "عايز تصمم الموديلات بتاعتك من الصفر؟ كورس <a href=\"../cad-digital-fabrication/\">أساسيات التصميم والتصنيع الرقمي (CAD)</a> بيعلّمك تصمم على Fusion 360 وتصنّع تصميماتك بماكينة الليزر والطابعة ثلاثية الأبعاد."
+      }
+    ]
+  },
+  "imageFocus": "50% 60%"
+}

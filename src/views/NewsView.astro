@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { s } from '../i18n/ui.js';
+import { news } from '../lib/content.js';
+import { eventState } from '../lib/dates.js';
+interface Props { lang: 'en' | 'ar' }
+const { lang } = Astro.props;
+const L = s(lang);
+// Upcoming events first (soonest first), then everything else, newest first by event or news date.
+const upcoming = news.filter((n) => n.kind === 'event' && ['upcoming', 'today'].includes(eventState(n.eventDate)))
+  .sort((a, b) => String(a.eventDate).localeCompare(String(b.eventDate)));
+const sortDate = (n) => String(n.kind === 'event' && n.eventDate ? n.eventDate : n.date);
+const rest = news.filter((n) => !upcoming.includes(n)).sort((a, b) => sortDate(b).localeCompare(sortDate(a)));
+const items = [...upcoming, ...rest];
+---
+<Base lang={lang} title={L.news_seo_title} description={L.news_desc_meta} path="/news/">
+  <section class="section" style="padding-bottom:24px">
+    <div class="container">
+      <Breadcrumb lang={lang} light items={[{ label: L.home, href: '/' }, { label: L.nav_news }]} />
+      <h1 class="display">{L.nav_news}</h1>
+      <p class="lead">{L.news_lead}</p>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container">
+      {items.length === 0 && <p class="empty">{lang === 'ar' ? 'الأخبار قريبًا.' : 'News coming soon.'}</p>}
+      <h2 class="sr-only">{lang === 'ar' ? 'آخر الأخبار' : 'Latest news'}</h2>
+      <div class="grid grid-3">
+        {items.map((n) => <NewsCard item={n} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+</Base>

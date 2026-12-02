@@ -1,0 +1,73 @@
+---
+// Program card for the catalog, audience pages and "you may also like". Carries the shortlisting
+// facts that exist in the program file (next start, price of paid programs, format, duration,
+// level/age) and, in the catalog (searchable), the search index. variant="wide": image beside
+// the facts with an apply button, for an audience page that has only one program.
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import LiveBadge from './LiveBadge.astro';
+import { lp } from '../lib/url.js';
+import { s } from '../i18n/ui.js';
+import { searchIndex, cardFacts } from '../lib/catalog.js';
+import { uid } from '../lib/uid.js';
+
+interface Props { program: any; lang: 'en' | 'ar'; headingLevel?: 'h2' | 'h3'; variant?: 'wide'; sizes?: string; searchable?: boolean }
+const { program: p, lang, headingLevel = 'h3', variant, sizes, searchable = false } = Astro.props;
+const L = s(lang);
+const c = p[lang] || p.en;
+const H = headingLevel;
+const wide = variant === 'wide';
+const href = lp(lang, `/programs/${p.slug}/`);
+const statusKey = `status_${p.status || 'open'}`;
+const badgeClass = { open: 'badge--open', rolling: 'badge--open', soon: 'badge--soon', closed: 'badge--closed', waitlist: 'badge--waitlist' }[p.status || 'open'] || '';
+const search = searchable ? searchIndex(p, lang, L, s(lang === 'ar' ? 'en' : 'ar')) : undefined; // the catalog's filter index
+const f = cardFacts(p, lang, L);
+// grid cards: one column on phones, two on tablets, three (≈ 380px) on desktop
+const imgSizes = sizes || (wide ? '(max-width: 860px) calc(100vw - 32px), 560px' : '(max-width: 680px) calc(100vw - 32px), (max-width: 1024px) 50vw, 380px');
+const Tag = wide ? 'article' : 'a';
+// the whole card is one link: name it by its title and status (not photo alt + every line of the card)
+const id = uid('pc');
+const attrs = wide ? {} : { href, 'aria-labelledby': [`${id}-t`, `${id}-s`, p.funded && `${id}-f`].filter(Boolean).join(' ') };
+// v2 card (Safty's direction): "Course · 7 weeks" on top, format chips, and a footer with the price
+const ar = lang === 'ar';
+const durShort = String(c.duration || '').split(/\s[·+]\s/)[0].replace(/^about\s+/i, '').trim();
+const priceRaw = p.funded ? '' : (c.price || '');
+const priceFrom = /^(From|يبدأ من)\s+/.exec(priceRaw);
+const priceVal = priceFrom ? priceRaw.slice(priceFrom[0].length) : priceRaw;
+---
+<Tag class:list={['pcard', wide && 'pcard--wide']} {...attrs} data-audience={p.audience} data-type={p.type} data-format={p.format} data-cost={p.funded ? 'funded' : 'paid'} data-search={search} data-card>
+  <div class="pcard-media">
+    <Img src={p.image || '/images/photos/instructor-demo.jpg'} alt={c.imageAlt || ''} sizes={imgSizes} loading="lazy" decoding="async" style={p.imageFocus ? `object-position:${p.imageFocus}` : undefined} />
+    <div class="badges">
+      <span class={`badge ${badgeClass}`} id={`${id}-s`}>{L[statusKey] || L.status_open}</span>
+      {p.funded && <span class="badge badge--red" id={`${id}-f`}>{L.cost_funded}</span>}
+    </div>
+  </div>
+  <div class="pcard-bar" data-audience={p.audience}></div>
+  <div class="pcard-body">
+    <span class="pcard-kicker">{L[`type_${p.type}`] || p.type}{durShort && <> · {durShort}</>}</span>
+    {wide ? <H><a href={href}>{c.title}</a></H> : <H id={`${id}-t`}>{c.title}</H>}
+    <p>{c.short}</p>
+    {p.commercial && <LiveBadge slug={p.liveKey || p.slug} lang={lang} />}
+    <div class="pcard-chips">
+      {p.format && <span class="chip-s"><Icon name="laptop" />{L[`format_${p.format}`]}</span>}
+      {f.who && <span class="chip-s"><Icon name={p.audience === 'kids' ? 'users' : 'level'} />{f.who}</span>}
+      {f.start && <span class="chip-s"><Icon name="calendar" />{f.start}</span>}
+      {wide && c.location && <span class="chip-s"><Icon name="pin" />{c.location}</span>}
+    </div>
+    {!wide && (
+      <div class="pcard-foot">
+        {p.funded ? <span class="pcard-price pcard-price--funded">{L.cost_funded}</span>
+          : priceVal ? <span class="pcard-price">{priceFrom && <small>{priceFrom[1]} </small>}<b>{priceVal}</b></span>
+          : <span class="pcard-price pcard-price--ask">{ar ? 'اسأل عن السعر' : 'Ask about fees'}</span>}
+        <span class="pcard-go" aria-hidden="true"><Icon name="arrow" class="arrow" /></span>
+      </div>
+    )}
+    {wide && (
+      <div class="pcard-actions">
+        <a class="btn btn-primary" href={`${href}#apply-form`}>{c.ctaLabel || c.applyTitle || L.apply_now} <Icon name="arrow" class="arrow" /></a>
+        <a class="link-arrow" href={href}>{L.program_details} <Icon name="arrow" class="arrow" /></a>
+      </div>
+    )}
+  </div>
+</Tag>
