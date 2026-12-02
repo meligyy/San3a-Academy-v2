@@ -1879,8 +1879,9 @@ html[lang="ar"] .v2-md-stats dt { letter-spacing: 0; font-size: .82rem; }
 html[lang="ar"] .announce-k { letter-spacing: 0; font-size: .8rem; }
 .announce-t { color: var(--on-dark); }
 .announce-short { display: none; }
-.announce-a { display: inline-flex; align-items: center; gap: .35em; min-height: 28px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.announce-a:hover { color: var(--blush); }
+/* like the footer links: no underline; the colour changes on hover (bold + arrow keep it recognisable as a link) */
+.announce-a { display: inline-flex; align-items: center; gap: .35em; min-height: 28px; color: #fff; font-weight: 700; text-decoration: none; transition: color .2s; }
+.announce-a:is(:hover, :focus-visible) { color: var(--blush); }
 @media (max-width: 600px) { .announce-long { display: none; } .announce-short { display: inline; } .announce-inner { flex-wrap: nowrap; white-space: nowrap; font-size: .86rem; } }
 
 /* "Virtual · coming soon" beside the courses label */
