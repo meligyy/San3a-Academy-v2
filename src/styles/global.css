@@ -1382,8 +1382,8 @@ html[dir="rtl"] .f-all .arrow { transform: scaleX(-1); }
 /* ---- Arabic type scale ----
    Alexandria is much wider and heavier than Montserrat / Arvo at the same size,
    so Arabic pages use a smaller root size and their own heading scale. */
-html[lang="ar"] { font-size: 15px; }
-html[lang="ar"] body { font-size: 15.5px; line-height: 1.8; }
+html[lang="ar"] { font-size: clamp(93.75%, .28vw + .74rem, 105%); } /* Alexandria runs wide: 15px on phones and laptops, growing to about 16.8px on large monitors */
+html[lang="ar"] body { font-size: 1.0334rem; line-height: 1.8; } /* 15.5px at the base size, scaling with it */
 /* (sizes: the --fs-* tokens under html[lang="ar"] at the top) */
 /* the AR .display rule keeps its late position: it also sizes the home hero title (h1.display.hero-title) */
 html[lang="ar"] .display, html[lang="ar"] h1.display { font-size: var(--fs-display); font-weight: 700; line-height: 1.35; }
