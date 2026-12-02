@@ -34,8 +34,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name:
       <span class="eyebrow">{L.contact_us}</span>
       <h1 class="display" style="max-width:18ch">{ar ? 'زورنا في المعادي أو كلّمنا' : 'Visit us in Maadi or get in touch'}</h1>
       <p class="lead">{ar
-        ? `أسرع طريقة تنضم بيها لبرنامج هي استمارة التقديم بتاعته: بعدها فريقنا بيكلمك على واتساب بالمواعيد والأسعار والخطوات الجاية. لأي حاجة تانية، ${site.whatsapp ? 'كلّمنا على واتساب أو ' : ''}ابعتلنا إيميل أو زورنا في مقر صنعة.`
-        : `The fastest way to join a program is its application form: our team then contacts you on WhatsApp with dates, fees and next steps. For anything else, ${site.whatsapp ? 'message us on WhatsApp, ' : ''}email us or visit San3a HQ.`}</p>
+        ? `${site.whatsapp ? 'كلّمنا على واتساب، أو ' : ''}ابعتلنا إيميل، أو زورنا في مقر صنعة بالمعادي.`
+        : `${site.whatsapp ? 'Message us on WhatsApp, ' : ''}email us or visit San3a HQ in Maadi.`}</p>
     </div>
     <div class="stripe-edge" aria-hidden="true"></div>
   </section>

@@ -130,7 +130,6 @@ const progCase = cases.find((x) => x.program === p.slug);
           </div>
           <h1>{c.title}{c.h1Desc && <span class="h1-desc"><span class="sr-only"> — </span>{c.h1Desc}</span>}</h1>
           {c.tagline && <p class="tagline">{c.tagline}</p>}
-          {c.summary && <p class="summary">{c.summary}</p>}
           <div class="ph-cta">
             <a class="btn btn-primary btn-lg" href={applyHref} data-track={applyTrack}>{applyLabel} <Icon name="arrow" class="arrow" /></a>
             {wa && <a class="btn btn-outline btn-lg" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" style="width:20px;height:20px" />{L.talk_whatsapp}<span class="sr-only"> ({L.new_tab})</span></a>}
@@ -164,6 +163,7 @@ const progCase = cases.find((x) => x.program === p.slug);
       <div>
         <span class="eyebrow"><span class="diamond"></span>{L.overview}</span>
         <h2 class="h-xl">{c.overviewTitle || L.what_youll_learn}</h2>
+        {c.summary && <p class="lead">{c.summary}</p>}
         {c.overview && <div class="prose" set:html={c.overview} />}
         {has(c.learn) && (
           <ul class="learn-list mt-3">{c.learn.map((x) => <li>{x}</li>)}</ul>

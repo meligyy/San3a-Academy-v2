@@ -482,6 +482,23 @@
     });
   });
 
+  // ---- home: Find your pathway (one road of stops per "I'm a…" chip) ----
+  d.querySelectorAll('.pw').forEach(function (sec) {
+    var chips = sec.querySelectorAll('[data-pw]'), roads = sec.querySelectorAll('[data-pw-panel]');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var id = c.getAttribute('data-pw');
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+        roads.forEach(function (r) {
+          var on = r.getAttribute('data-pw-panel') === id;
+          r.hidden = !on;
+          r.classList.remove('pw-anim');
+          if (on) { void r.offsetWidth; r.classList.add('pw-anim'); }
+        });
+      });
+    });
+  });
+
   // ---- catalog filters ----
   // Each chip shows how many programs it would leave, given the other filters and the search, and
   // is aria-disabled at 0, so no combination dead-ends. The count is a role="status" line written

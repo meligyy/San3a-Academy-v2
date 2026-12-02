@@ -17,6 +17,7 @@ import { s } from '../i18n/ui.js';
 import { getProgram, stories } from '../lib/content.js';
 import { cardFacts } from '../lib/catalog.js';
 import { coursePrograms, hubPrograms } from '../lib/v2.js';
+import { navTitle, programMeta } from '../lib/nav.js';
 import { site } from '../data/site.js';
 import home from '../content/pages/home.json';
 import partners from '../content/pages/partners.json';
@@ -29,6 +30,18 @@ const H = home;
 const V = home.v2;
 const ar = lang === 'ar';
 const courses = coursePrograms();
+// Find your pathway: each stop is a program (name, type and length, price) or an organisations offer
+const PW = V.pathway;
+const pathways = (PW?.items || []).map((pw) => ({
+  ...pw,
+  stops: pw.stops.map((st, k) => {
+    const step = t((pw.stepLabels && pw.stepLabels[k]) || [PW.steps.start, PW.steps.next, PW.steps.far][k], lang);
+    if (typeof st !== 'string') return { step, href: st.href, title: t(st.title, lang), meta: t(st.meta, lang) };
+    const p = getProgram(st); if (!p) return null;
+    const c = p[lang] || p.en;
+    return { step, href: `/programs/${p.slug}/`, title: navTitle(p, lang), meta: programMeta(p, lang, L), price: p.funded ? L.cost_funded : (c.price || '') };
+  }).filter(Boolean),
+}));
 const virtualForm = site.tally.virtual?.[lang] || site.tally.virtual?.en;
 const virtualHref = (src) => `https://tally.so/r/${virtualForm}?lang=${lang}&source=virtual_${src}`;
 // filter tabs over the course cards: one per type present, in the order they first appear
@@ -133,22 +146,36 @@ const hpLast = hpWords.pop();
     <div class="hero-stripes" aria-hidden="true">{[1,2,3,4,5,6,7,8].map((n) => <span style={`--n:${n}`}></span>)}</div>
   </section>
 
-  <section id="who" class="section" aria-labelledby="who-h">
+  {/* Find your pathway: "I'm a…" chips; each draws a road of three stops (start here, level up, go further) */}
+  <section id="pathway" class="section pw" aria-labelledby="pw-h">
     <div class="container">
       <div class="section-head"><div>
-        <span class="eyebrow"><span class="diamond"></span>{t(V.who.eyebrow, lang)}</span>
-        <h2 class="h-xl" id="who-h">{t(V.who.title, lang)}</h2>
+        <span class="eyebrow"><span class="diamond"></span>{t(PW.eyebrow, lang)}</span>
+        <h2 class="h-xl pw-title" id="pw-h">{t(PW.title, lang)}</h2>
       </div></div>
-      <ul class="v2-who">
-        {V.who.items.map((w) => (
-          <li class="reveal"><a class="v2-who-card" href={lp(lang, w.href)}>
-            <span class="v2-ico" aria-hidden="true"><Icon name={w.icon} /></span>
-            <strong>{t(w.title, lang)}</strong>
-            <span class="d">{t(w.text, lang)}</span>
-            <Icon name="arrow" class="arrow" />
-          </a></li>
+      <div class="pw-pick" role="group" aria-labelledby="pw-iam">
+        <span class="pw-iam" id="pw-iam">{t(PW.iam, lang)}</span>
+        {pathways.map((pw, i) => (
+          <button type="button" class="pw-chip" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`pw-${pw.id}`} data-pw={pw.id}><Icon name={pw.icon} />{t(pw.label, lang)}</button>
         ))}
-      </ul>
+      </div>
+      {pathways.map((pw, i) => (
+        <ol class:list={['pw-road', i === 0 && 'pw-anim']} id={`pw-${pw.id}`} data-pw-panel={pw.id} hidden={i !== 0} aria-label={`${t(PW.iam, lang)} ${t(pw.label, lang)}`}>
+          {pw.stops.map((st, k) => (
+            <li class="pw-stop" style={`--k:${k}`}>
+              <span class="pw-node" aria-hidden="true">{k + 1}</span>
+              <a class="pw-card" href={lp(lang, st.href)}>
+                <span class="pw-k">{st.step}</span>
+                <strong>{st.title}</strong>
+                {st.meta && <span class="pw-m">{st.meta}</span>}
+                {st.price && <span class="pw-p">{st.price}</span>}
+                <Icon name="arrow" class="arrow" />
+              </a>
+            </li>
+          ))}
+          <li class="pw-goal" aria-hidden="true"><span class="pw-flag"><Icon name="award" /></span></li>
+        </ol>
+      ))}
     </div>
   </section>
 

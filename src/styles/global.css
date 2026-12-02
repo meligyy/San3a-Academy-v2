@@ -1971,3 +1971,70 @@ html[dir="rtl"] .v2-status .notify .arrow, html[dir="rtl"] .soon-tag .arrow { tr
 a.soon-tag { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: background var(--dur); }
 a.soon-tag:hover { background: var(--red); color: #fff; }
 .soon-tag .arrow { width: 12px; height: 12px; }
+
+/* ===================== v2 · Find your pathway ===================== */
+.pw-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: calc(-1 * clamp(8px, 1.4vw, 20px)) 0 clamp(28px, 4vw, 52px); }
+.pw-iam { font-family: var(--f-sub); font-weight: 700; font-size: 1.2rem; color: var(--ink); margin-inline-end: 6px; }
+.pw-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; font-size: .98rem; cursor: pointer; transition: background var(--dur), color var(--dur), border-color var(--dur), transform .2s var(--ease); }
+.pw-chip svg { width: 18px; height: 18px; color: var(--red); transition: color var(--dur); }
+.pw-chip:hover { border-color: var(--red); transform: translateY(-1px); }
+.pw-chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.pw-chip[aria-pressed="true"] svg { color: #fff; }
+html[dir="rtl"] .pw-chip svg.arrow, html[dir="rtl"] .pw-chip [data-icon="arrow"] { transform: scaleX(-1); }
+.pw-road { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 48px; gap: clamp(16px, 2.4vw, 32px); align-items: stretch; }
+.no-js .pw-road[hidden] { display: grid; margin-top: 32px; }
+/* the road: a dashed line through the stops, drawn when a pathway opens */
+.pw-road::before { content: ""; position: absolute; top: 21px; left: 22px; right: 24px; border-top: 3px dashed var(--red); opacity: .55; transform-origin: 0 50%; }
+html[dir="rtl"] .pw-road::before { transform-origin: 100% 50%; }
+.pw-anim::before { animation: pwDraw 1s var(--ease) both; }
+@keyframes pwDraw { from { transform: scaleX(0); } }
+.pw-stop { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 16px; }
+.pw-anim .pw-stop { animation: pwStop .55s var(--ease) both; animation-delay: calc(.2s + var(--k) * .2s); }
+@keyframes pwStop { from { opacity: 0; transform: translateY(16px); } }
+.pw-node { position: relative; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; box-shadow: 0 0 0 6px var(--paper); }
+.pw-stop:nth-child(3) .pw-node { background: var(--night); }
+.pw-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border: 1px solid var(--line); border-top: var(--card-bar) solid var(--red); border-radius: var(--radius); background: #fff; color: inherit; text-decoration: none; transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
+.pw-stop:nth-child(3) .pw-card { border-top-color: var(--night); }
+.pw-card:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-lg); }
+.pw-k { font-size: var(--fs-label); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+html[lang="ar"] .pw-k { letter-spacing: 0; }
+.pw-card strong { font-family: var(--f-sub); font-size: 1.15rem; line-height: 1.3; padding-inline-end: 24px; }
+.pw-m { font-size: .92rem; color: var(--ink-3); }
+.pw-p { margin-top: auto; padding-top: 10px; font-family: var(--f-display); font-weight: 800; color: var(--ink); }
+.pw-card > .arrow { position: absolute; top: 20px; inset-inline-end: 16px; color: var(--red); transition: transform var(--dur) var(--ease); }
+html[dir="rtl"] .pw-card > .arrow { transform: scaleX(-1); }
+.pw-goal { display: grid; justify-items: center; align-content: start; }
+.pw-flag { position: relative; z-index: 1; width: 40px; height: 40px; margin-top: 2px; display: grid; place-items: center; background: var(--night); color: #fff; transform: rotate(45deg); border-radius: 6px; box-shadow: 0 0 0 6px var(--paper); }
+.pw-flag svg { width: 20px; height: 20px; transform: rotate(-45deg); }
+.pw-anim .pw-goal { animation: pwStop .5s var(--ease) both; animation-delay: .85s; }
+@media (max-width: 860px) {
+  /* phones and small tablets: the road runs down the page */
+  .pw-road { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pw-road::before { top: 22px; bottom: 30px; left: 20px; right: auto; border-top: 0; border-left: 3px dashed var(--red); transform-origin: 50% 0; }
+  html[dir="rtl"] .pw-road::before { left: auto; right: 20px; border-left: 0; border-right: 3px dashed var(--red); transform-origin: 50% 0; }
+  @keyframes pwDraw { from { transform: scaleY(0); } }
+  .pw-stop { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: none; align-items: start; gap: 14px; }
+  .pw-goal { justify-items: start; padding-inline-start: 2px; }
+  .pw-pick { gap: 8px; }
+  .pw-iam { flex-basis: 100%; }
+  .pw-chip { min-height: 44px; padding: 8px 14px; font-size: .92rem; }
+}
+
+/* ===================== v2 · educational touches ===================== */
+/* a hand-drawn underline that draws itself under the hero's rotating word */
+.v2-hero .hero-title .rot-w { position: relative; justify-self: start; }
+.v2-hero .hero-title .rot-w::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.1em; height: .2em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9c18-6 30-6 46-2s30 6 48 1 34-8 52-3 30 6 50-1' fill='none' stroke='%23CF2027' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--ease) .45s; }
+html[dir="rtl"] .v2-hero .hero-title .rot-w::after { clip-path: inset(0 0 0 100%); }
+.v2-hero .hero-title .rot-w.is-on::after { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) { .v2-hero .hero-title .rot-w::after { clip-path: none; } }
+/* masking tape holding the photos, like projects pinned to a board */
+.v2-hub-card, .v2-md-media { position: relative; }
+.v2-hub-card::after, .v2-md-media::after { content: ""; position: absolute; z-index: 2; top: -2px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(247, 232, 214, .88); box-shadow: 0 1px 2px rgba(36,13,24,.12); transform: rotate(-3deg); -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)); }
+.v2-hub-card:nth-child(2)::after { transform: rotate(2.5deg); }
+.v2-md-media::after { top: 14px; left: 14px; margin: 0; transform: rotate(-38deg); }
+/* the tape overhangs the scholarship cards (no clipping; the photo keeps its own corners) */
+.v2-hub-card { overflow: visible; }
+.v2-hub-card img { transform: none !important; border-radius: 0; }
+.v2-hub-card::after { top: -12px; }
+.v2-hub-card:hover { transform: translateY(var(--lift)) rotate(-.4deg); }
+@media (max-width: 900px) { .v2-hub-card { overflow: hidden; } .v2-hub-card::after { top: -2px; } }
