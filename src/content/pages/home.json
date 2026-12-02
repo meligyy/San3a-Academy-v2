@@ -341,35 +341,75 @@
   "v2": {
     "hero": {
       "eyebrow": {
-        "en": "San3a Academy · Cairo · since 2015",
-        "ar": "صنعة أكاديمي · القاهرة · من ٢٠١٥"
-      },
-      "title": {
-        "en": "Hands-on tech training for teams and talent.",
-        "ar": "تدريب عملي في التكنولوجيا للفرق والمواهب."
+        "en": "San3a Academy · since 2015",
+        "ar": "صنعة أكاديمي · من ٢٠١٥"
       },
       "lead": {
-        "en": "Bootcamps in IoT, embedded systems, CAD and physical AI for companies, universities and NGOs, and open courses for individuals. At Fab Lab Egypt in Maadi, at your site, or hybrid.",
-        "ar": "معسكرات في إنترنت الأشياء والأنظمة المدمجة والتصميم بالكمبيوتر والذكاء الاصطناعي الفيزيائي للشركات والجامعات والجمعيات، وكورسات مفتوحة للأفراد. في فاب لاب إيچيبت بالمعادي، أو عندكم، أو هجين."
+        "en": "Hands-on programs in digital fabrication, electronics, IoT and design thinking, for students, engineers and career changers. Real projects, from idea to working prototype.",
+        "ar": "برامج عملية في التصنيع الرقمي والإلكترونيات وإنترنت الأشياء والتفكير التصميمي، للطلبة والمهندسين واللي بيغيّروا مجالهم. مشاريع حقيقية من الفكرة لحد نموذج شغّال."
       },
-      "ctaTeam": {
-        "en": "Train your team",
-        "ar": "درّب فريقك"
+      "ctaPrimary": {
+        "en": "Browse learning experiences",
+        "ar": "تصفّح البرامج"
       },
-      "ctaCourses": {
-        "en": "Browse courses",
-        "ar": "تصفّح الكورسات"
+      "ctaSecondary": {
+        "en": "Maker Diploma",
+        "ar": "دبلومة الميكر"
       },
-      "image": "/images/photos/md-lab-session-prototyping.jpg",
-      "imageFocus": "50% 55%",
-      "caption": {
-        "en": "A hands-on lab session in Maadi, Cairo",
-        "ar": "سيشن عملي في المعمل بالمعادي"
+      "note": {
+        "en": "In person at Fab Lab Egypt in Maadi, Cairo, or hybrid.",
+        "ar": "حضوري في فاب لاب إيچيبت بالمعادي، أو هجين."
       },
-      "partnersFact": {
-        "en": "partners & funders, from Chevron to Orange",
-        "ar": "شريك وجهة مانحة، من شيفرون لأورنج"
-      }
+      "slides": [
+        {
+          "image": "/images/photos/md-smart-home-model-exhibition.jpg",
+          "focus": "50% 45%",
+          "word": {
+            "en": "smart devices.",
+            "ar": "واصنع جهازك الذكي."
+          },
+          "caption": {
+            "en": "Smart home model · Maker Diploma graduates",
+            "ar": "نموذج بيت ذكي · خريجين دبلومة الميكر"
+          }
+        },
+        {
+          "image": "/images/photos/gen-makeathon-team-projects.jpg",
+          "focus": "50% 40%",
+          "word": {
+            "en": "robots.",
+            "ar": "واصنع روبوتك."
+          },
+          "caption": {
+            "en": "Laser-cut robot car · makeathon",
+            "ar": "عربية روبوت مقطوعة بالليزر · ميكاثون"
+          }
+        },
+        {
+          "image": "/images/photos/md-rfid-project-demo.jpg",
+          "focus": "50% 50%",
+          "word": {
+            "en": "real prototypes.",
+            "ar": "وابني نماذج حقيقية."
+          },
+          "caption": {
+            "en": "RFID homework tracker · Maker Diploma",
+            "ar": "متابع واجبات بـ RFID · دبلومة الميكر"
+          }
+        },
+        {
+          "image": "/images/photos/bc-jewelry-wire-ring-pliers.jpg",
+          "focus": "50% 50%",
+          "word": {
+            "en": "jewellery.",
+            "ar": "واعمل مجوهراتك."
+          },
+          "caption": {
+            "en": "Brass-wire ring · From 3D Print to Jewelry",
+            "ar": "خاتم سلك نحاس · من الطباعة ثلاثية الأبعاد للمجوهرات"
+          }
+        }
+      ]
     },
     "formats": [
       {

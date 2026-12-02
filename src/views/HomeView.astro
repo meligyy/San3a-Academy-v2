@@ -7,13 +7,14 @@ import Icon from '../components/Icon.astro';
 import Img from '../components/Img.astro';
 import Shapes from '../components/Shapes.astro';
 import ProgramCard from '../components/ProgramCard.astro';
+import LiveTicker from '../components/LiveTicker.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PartnerLogo from '../components/PartnerLogo.astro';
 import StoryCard from '../components/StoryCard.astro';
 import Faq from '../components/Faq.astro';
 import { lp, t, pctOf, statLabel } from '../lib/url.js';
 import { s } from '../i18n/ui.js';
-import { getProgram, stories, altFor } from '../lib/content.js';
+import { getProgram, stories } from '../lib/content.js';
 import { cardFacts } from '../lib/catalog.js';
 import { coursePrograms, hubPrograms } from '../lib/v2.js';
 import home from '../content/pages/home.json';
@@ -45,49 +46,73 @@ const homeStories = (H.proof.stories || [])
   .filter(Boolean);
 const logoPartners = (partners.list || []).filter((p) => p.home !== false).slice(0, 12);
 const faq = ((audiences.youth[lang] || audiences.youth.en).faq || []).map((f, i, all) => (i === all.length - 1 ? { q: f.q, a: t(V.faq.pay, lang) } : f));
-// three proof facts for the hero: alumni, partners, outcomes (from the proof section's own figures)
-const stat = (i) => H.proof.stats[i];
-const heroFacts = [
-  { n: stat(0).n, l: statLabel(stat(0)[lang], lang) },
-  { n: String((partners.list || []).length), l: t(V.hero.partnersFact, lang) }, // Western digits like the site's other stats
-  { n: stat(3).n, l: statLabel(stat(3)[lang], lang) },
-];
+const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
 ---
 <Base lang={lang} title={t(H.seo.title, lang)} description={t(H.seo.description, lang)} path="/" image={H.hero.image}>
-  {/* Hero, B2B first: one static headline, what we teach and where, two doors (teams first), three facts,
-      one photo; partner logos right under it. No slider, rotating word or live counter. */}
-  <section class="v2-hero" aria-labelledby="hero-h">
+  <section class="hero v2-hero hero--anim" data-hero>
     <div class="container v2-hero-grid">
       <div class="v2-hero-copy">
         <span class="v2-pill">{t(V.hero.eyebrow, lang)}</span>
-        <h1 class="display v2-hero-h" id="hero-h">{t(V.hero.title, lang)}</h1>
+        <h1 class="display hero-title">
+          <span class="l1">{t(H.hero.titleA, lang)}</span>{' '}
+          <span class="rot" aria-hidden="true">
+            {V.hero.slides.map((sl, i) => <span class:list={['rot-w', i === 0 && 'is-on']} data-i={i} data-w={t(sl.word, lang)}></span>)}
+          </span>
+          <span class="sr-only">{V.hero.slides.map((sl) => t(sl.word, lang)).join(' ')}</span>
+        </h1>
         <p class="lead v2-hero-lead">{t(V.hero.lead, lang)}</p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href={lp(lang, '/partners/')} data-track="partner_click">{t(V.hero.ctaTeam, lang)} <Icon name="arrow" class="arrow" /></a>
-          <a class="btn btn-outline btn-lg" href="#courses">{t(V.hero.ctaCourses, lang)}</a>
+          <a class="btn btn-primary btn-lg" href="#courses">{t(V.hero.ctaPrimary, lang)} <Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn-outline btn-lg" href={lp(lang, '/programs/maker-diploma/')}>{t(V.hero.ctaSecondary, lang)}</a>
         </div>
-        <ul class="v2-facts">
-          {heroFacts.map((f) => <li><b class="ltr">{f.n}</b><span>{f.l}</span></li>)}
-        </ul>
+        <p class="v2-hero-note">{t(V.hero.note, lang)}</p>
+        <div class="hero-live"><LiveTicker lang={lang} /></div>
       </div>
-      <figure class="v2-hero-photo">
-        <Img src={V.hero.image} alt={altFor(V.hero.image, lang)} width="800" height="960" sizes="(max-width: 900px) 100vw, 520px" loading="eager" fetchpriority="high" decoding="async" style={`object-position:${V.hero.imageFocus}`} />
-        <figcaption>{t(V.hero.caption, lang)}</figcaption>
-      </figure>
+      <div class="v2-hero-media">
+        <div class="hero-slides">
+          {V.hero.slides.map((sl, i) => (
+            <figure class:list={['hero-slide', i === 0 && 'is-on']} id={`hero-slide-${i}`} data-i={i} aria-hidden={i === 0 ? undefined : 'true'}>
+              <div class="frame"><Img class="photo" src={sl.image} alt="" width="800" height="800" sizes={HERO_SIZES}
+                style={`object-position:${sl.focus || '50% 50%'}`} deferred={i > 0}
+                loading={i === 0 ? 'eager' : undefined} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" /></div>
+              <figcaption class="v2-cap"><span class="k">{ar ? 'من صنع المتعلمين' : 'Made by learners'}</span><span class="t">{t(sl.caption, lang)}</span></figcaption>
+            </figure>
+          ))}
+          {/* B2B, as on v1: a box for organisations that stays on the slider while the photos change */}
+          {H.hero.org && (
+            <a class="hero-org" href={lp(lang, H.hero.org.href || '/partners/')} data-track="partner_click">
+              <span class="ho-k">{t(H.hero.org.label, lang)}</span><span class="sr-only">: </span>
+              <span class="ho-s"><span class="ho-txt">{t(H.hero.org.line, lang)}</span><Icon name="arrow" class="arrow" /></span>
+            </a>
+          )}
+          <div class="hero-tabs v2-dots">
+            <div class="hero-tabset" role="group" aria-label={ar ? 'الصور' : 'Photos'}>
+              {V.hero.slides.map((sl, i) => (
+                <button type="button" class:list={['hero-tab', i === 0 && 'is-on']} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`hero-slide-${i}`} aria-label={t(sl.caption, lang)}>
+                  <span class="track" aria-hidden="true"><span class="fill"></span></span>
+                </button>
+              ))}
+            </div>
+            <button type="button" class="hero-pause" data-hero-pause aria-pressed="false" aria-label={ar ? 'إيقاف الحركة' : 'Pause animation'}><span aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  {logoPartners.length > 0 && (
-    <section class="v2-trust" aria-labelledby="trust-h">
-      <div class="container v2-trust-inner">
-        <p class="v2-trust-h" id="trust-h">{t(H.partners.eyebrow, lang)}</p>
-        <ul class="v2-trust-logos">
-          {logoPartners.slice(0, 7).map((p) => <li><PartnerLogo partner={p} /></li>)}
-        </ul>
-        <a class="link-arrow v2-trust-more" href={lp(lang, '/partners/')}>{ar ? 'اشتغل معانا' : 'Work with us'} <Icon name="arrow" class="arrow" /></a>
-      </div>
-    </section>
-  )}
+  <section class="v2-formats" aria-label={ar ? 'طرق التعلّم' : 'Ways to learn'}>
+    <div class="container v2-formats-grid">
+      {V.formats.map((f) => {
+        const Tag = f.href ? 'a' : 'div';
+        return (
+          <Tag class="v2-format" href={f.href ? lp(lang, f.href) : undefined}>
+            <span class="v2-ico" aria-hidden="true"><Icon name={f.icon} /></span>
+            <span><strong>{t(f.title, lang)}</strong><span class="d">{t(f.text, lang)}</span></span>
+          </Tag>
+        );
+      })}
+    </div>
+  </section>
 
   <section id="who" class="section" aria-labelledby="who-h">
     <div class="container">
@@ -191,6 +216,24 @@ const heroFacts = [
       <p class="mt-2 mb-0 home-source">{t(H.proof.source, lang)}</p>
     </div>
   </section>
+
+  {logoPartners.length > 0 && (
+    <section class="v2-logos" aria-labelledby="logos-h">
+      <div class="container"><p class="eyebrow v2-logos-h" id="logos-h"><span class="diamond"></span>{t(H.partners.eyebrow, lang)}</p></div>
+      <div class="hero-partners v2-hp">
+        <div class="container hp-inner">
+          <a class="hp-label" href={lp(lang, '/partners/')}>{ar ? 'اشتغل معانا' : 'Work with us'}<Icon name="arrow" class="arrow" /></a>
+          <div class="hp-marquee" data-hp-marquee>
+            <ul class="hp-track" aria-label={t(H.partners.eyebrow, lang)}>
+              {[0, 1].map((copy) => logoPartners.map((p) => (
+                <li class="hp-item" aria-hidden={copy === 1 ? 'true' : undefined}><PartnerLogo partner={p} /></li>
+              )))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section section--tight">
     <div class="container">
