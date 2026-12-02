@@ -2038,3 +2038,45 @@ html[dir="rtl"] .v2-hero .hero-title .rot-w::after { clip-path: inset(0 0 0 100%
 .v2-hub-card::after { top: -12px; }
 .v2-hub-card:hover { transform: translateY(var(--lift)) rotate(-.4deg); }
 @media (max-width: 900px) { .v2-hub-card { overflow: hidden; } .v2-hub-card::after { top: -2px; } }
+
+/* ===================== v2 · hero pinboard (desktop) ===================== */
+.hf { display: none; }
+@media (min-width: 901px) {
+  .hf { display: block; position: absolute; z-index: 5; animation: hfFloat 6s ease-in-out infinite; }
+  /* round sticker on the photo's outer edge */
+  .hf-sticker { top: 22%; inset-inline-start: -52px; width: 112px; height: 112px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: #fff; text-align: center; box-shadow: 0 10px 24px -8px rgba(207,32,39,.55); transform: rotate(-12deg); animation-name: hfWobble; animation-duration: 7s; }
+  .hf-sticker::before { content: ""; position: absolute; inset: 6px; border: 2px dashed rgba(255,255,255,.55); border-radius: 50%; }
+  .hf-sticker span { max-width: 80px; font-family: var(--f-display); font-weight: 800; font-size: .8rem; line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; }
+  html[lang="ar"] .hf-sticker span { font-size: .9rem; letter-spacing: 0; line-height: 1.4; }
+  /* live sign-ups as a floating card */
+  .hf-live { bottom: 24%; inset-inline-start: -64px; padding: 12px 16px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-lg); max-width: 270px; animation-delay: -2s; }
+  .hf-live .live-ticker { font-size: .92rem; gap: 2px 8px; }
+  .hf-live .live-ticker[hidden] { display: none; }
+  .hf-live:has(.live-ticker[hidden]) { display: none; }
+  .v2-hero-copy .hero-live { display: none; } /* the floating card carries it on desktop */
+  /* a taped polaroid of a proud learner */
+  .hf-polaroid { top: 40%; inset-inline-end: -44px; width: 158px; margin: 0; padding: 8px 8px 30px; background: #fff; box-shadow: 0 14px 30px -12px rgba(36,13,24,.45); transform: rotate(6deg); animation-name: hfFloatTilt; animation-delay: -4s; }
+  .hf-polaroid img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; }
+  .hf-polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: var(--f-sub); font-style: italic; font-size: .86rem; color: var(--ink-2); }
+  html[lang="ar"] .hf-polaroid figcaption { font-family: var(--f-ar); font-style: normal; }
+  .hf-polaroid::after { content: ""; position: absolute; top: -12px; left: 50%; width: 74px; height: 22px; margin-left: -37px; background: rgba(247, 232, 214, .9); box-shadow: 0 1px 2px rgba(36,13,24,.12); transform: rotate(-4deg); }
+  html[dir="rtl"] .hf-sticker { transform: rotate(12deg); }
+  html[dir="rtl"] .hf-polaroid { transform: rotate(-6deg); }
+}
+@keyframes hfFloat { 50% { translate: 0 -8px; } }
+@keyframes hfFloatTilt { 50% { translate: 0 -10px; } }
+@keyframes hfWobble { 0%, 100% { rotate: 0deg; } 50% { rotate: 6deg; } }
+@media (prefers-reduced-motion: reduce) { .hf { animation: none !important; } }
+@media (min-width: 901px) { .hf-live { max-width: 300px; } }
+/* small laptops: fewer, smaller pieces so nothing crowds (the live counter goes back under the buttons) */
+@media (min-width: 901px) and (max-width: 1299px) {
+  .hf-live { display: none; }
+  .v2-hero-copy .hero-live { display: block; }
+  .hf-sticker { width: 86px; height: 86px; top: 18%; inset-inline-start: -22px; }
+  .hf-sticker span { max-width: 62px; font-size: .66rem; }
+  html[lang="ar"] .hf-sticker span { font-size: .74rem; }
+  .hf-polaroid { width: 118px; top: 30%; inset-inline-end: -20px; padding: 6px 6px 24px; }
+  .hf-polaroid figcaption { font-size: .74rem; bottom: 4px; }
+}
+.blog-head .lead { max-width: 60ch; text-wrap: pretty; }
+@media (min-width: 901px) and (max-width: 1299px) and (max-height: 820px) { .v2-hero-copy .hero-live { display: none; } }

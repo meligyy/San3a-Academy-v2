@@ -29,8 +29,9 @@ const blogSchema = { '@context': 'https://schema.org', '@type': 'Blog', '@id': S
     <section class="section blog-head">
       <div class="container">
         <Breadcrumb lang={lang} light items={[{ label: L.home, href: '/' }, { label: L.nav_blog }]} />
-        <h1 class="display" style="max-width:18ch">{L.blog_title}</h1>
-        <p class="lead">{L.blog_lead}</p>
+        <span class="eyebrow"><span class="diamond"></span>{L.nav_blog}</span>
+        <h1 class="blog-h1">{L.blog_h1}</h1>
+        <p class="lead">{L.blog_lead_short}</p>
         <div class="filters blog-filters">
           <div class="seg" role="group" aria-label={ar ? 'المواضيع' : 'Topics'}>
             <button type="button" data-topic="all" aria-pressed="true">{L.blog_all}<span class="n">{n(all.length)}<span class="sr-only"> {articles(all.length)}</span></span></button>
@@ -72,7 +73,9 @@ const blogSchema = { '@context': 'https://schema.org', '@type': 'Blog', '@id': S
   </div>
 </Base>
 <style>
-  .blog-head { padding-bottom: 0; }
+  .blog-head { padding-top: clamp(28px, 4vw, 56px); padding-bottom: 0; }
+  .blog-h1 { font-family: var(--f-sub); font-weight: 700; font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.15; letter-spacing: -.01em; max-width: 22ch; margin: 0 0 12px; color: var(--ink); }
+  :global(html[lang="ar"]) .blog-h1 { font-family: var(--f-ar); line-height: 1.4; }
   .blog-filters { margin-top: 24px; }
   .blog-filters button { position: relative; } /* keeps the sr-only counts inside the swipeable row */
   .blog-filters .n { margin-inline-start: .45em; color: var(--ink-3); font-weight: 700; font-variant-numeric: tabular-nums; }

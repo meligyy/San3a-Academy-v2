@@ -429,7 +429,19 @@
             "ar": "قريبًا"
           }
         }
-      ]
+      ],
+      "sticker": {
+        "en": "No experience needed",
+        "ar": "من غير خبرة"
+      },
+      "polaroid": {
+        "image": "/images/photos/gm-girl-proud-swing-prototype.jpg",
+        "focus": "50% 35%",
+        "caption": {
+          "en": "Her first prototype",
+          "ar": "أول نموذج ليها"
+        }
+      }
     },
     "courses": {
       "eyebrow": {

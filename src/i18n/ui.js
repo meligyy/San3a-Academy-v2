@@ -167,6 +167,8 @@ export const ui = {
     card_starts: 'Starts {d}',
     // blog
     blog_title: 'The San3a Academy Blog',
+    blog_h1: 'Ideas, guides & stories from the lab',
+    blog_lead_short: 'Making, electronics, code and hands-on learning, from our studios in Cairo.',
     blog_lead: 'Guides, ideas and stories on making, electronics, code, digital fabrication and hands-on learning — from our studios in Cairo.',
     blog_all: 'All topics',
     blog_featured: 'Featured',
@@ -397,6 +399,8 @@ export const ui = {
     program_details: 'تفاصيل البرنامج',
     card_starts: 'بداية الدفعة: {d}',
     blog_title: 'مدونة صنعة أكاديمي',
+    blog_h1: 'أفكار وأدلة وقصص من المعمل',
+    blog_lead_short: 'التصنيع والإلكترونيات والبرمجة والتعلّم بالممارسة، من ستوديوهاتنا في القاهرة.',
     blog_lead: 'أدلة وأفكار وقصص عن التصنيع والإلكترونيات والبرمجة والتصنيع الرقمي والتعلّم بالممارسة — من ستوديوهاتنا في القاهرة.',
     blog_all: 'كل المواضيع',
     blog_featured: 'مقال مميز',

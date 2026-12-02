@@ -108,6 +108,15 @@ const hpLast = hpWords.pop();
             </figure>
           ))}
           <Shapes variant="cluster" />
+          {/* pinboard pieces around the photo (desktop): a sticker, the live sign-ups card, a taped polaroid */}
+          {V.hero.sticker && <span class="hf hf-sticker" aria-hidden="true"><span>{t(V.hero.sticker, lang)}</span></span>}
+          <div class="hf hf-live"><LiveTicker lang={lang} /></div>
+          {V.hero.polaroid && (
+            <figure class="hf hf-polaroid" aria-hidden="true">
+              <Img src={V.hero.polaroid.image} alt="" width="300" height="360" sizes="170px" loading="lazy" decoding="async" style={`object-position:${V.hero.polaroid.focus}`} />
+              <figcaption>{t(V.hero.polaroid.caption, lang)}</figcaption>
+            </figure>
+          )}
           {/* B2B, as on v1: a box for organisations that stays on the slider while the photos change */}
           {H.hero.org && (
             <a class="hero-org" href={lp(lang, H.hero.org.href || '/partners/')} data-track="partner_click">
