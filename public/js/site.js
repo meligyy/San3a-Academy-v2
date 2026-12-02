@@ -195,8 +195,13 @@
   if (drawerBtn && drawer) {
     var drawerLabel = drawerBtn.querySelector('[data-drawer-label]');
     var drawerInert = [];
+    // the drawer starts where the header ends: below the announcement bar at the top of the page, under the header once scrolled
+    var siteHeader = d.querySelector('.site-header');
+    var placeDrawer = function () { if (siteHeader) drawer.style.top = Math.max(0, Math.round(siteHeader.getBoundingClientRect().bottom)) + 'px'; };
+    window.addEventListener('scroll', function () { if (drawer.classList.contains('is-open')) placeDrawer(); }, { passive: true });
     var setDrawer = function (open, refocus) {
       if (open === drawer.classList.contains('is-open')) return;
+      if (open) placeDrawer();
       drawer.classList.toggle('is-open', open);
       drawerBtn.setAttribute('aria-expanded', String(open));
       if (drawerLabel) drawerLabel.textContent = drawerBtn.getAttribute(open ? 'data-label-close' : 'data-label-open') || drawerLabel.textContent;
