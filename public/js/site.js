@@ -487,6 +487,37 @@
     });
   });
 
+  // ---- home: Find your pathway, the "I'm a…" row: one line that scrolls sideways when it doesn't fit ----
+  d.querySelectorAll('[data-pw-scroll]').forEach(function (box) {
+    var row = box.querySelector('.pw-chips');
+    if (!row) return;
+    var prev = box.querySelector('[data-pw-nav="-1"]'), next = box.querySelector('[data-pw-nav="1"]');
+    var rtl = getComputedStyle(row).direction === 'rtl';
+    var update = function () {
+      var max = row.scrollWidth - row.clientWidth, x = Math.abs(row.scrollLeft); // RTL scrollLeft runs negative
+      var canPrev = max > 2 && x > 2, canNext = max > 2 && x < max - 2;
+      box.classList.toggle('can-prev', canPrev); box.classList.toggle('can-next', canNext);
+      if (prev) prev.hidden = !canPrev;
+      if (next) next.hidden = !canNext;
+    };
+    [prev, next].forEach(function (b) {
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var step = row.clientWidth * 0.7 * +b.getAttribute('data-pw-nav');
+        row.scrollBy({ left: rtl ? -step : step, behavior: 'smooth' });
+      });
+    });
+    // a picked option scrolls fully into view
+    row.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('.pw-chip');
+      if (c && c.scrollIntoView) c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    });
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(update);
+    update();
+  });
+
   // ---- home: Find your pathway (one road of stops per "I'm a…" chip) ----
   d.querySelectorAll('.pw').forEach(function (sec) {
     var chips = sec.querySelectorAll('[data-pw]'), roads = sec.querySelectorAll('[data-pw-panel]');

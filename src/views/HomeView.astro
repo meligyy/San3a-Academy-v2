@@ -162,11 +162,18 @@ const hpLast = hpWords.pop();
         <span class="eyebrow"><span class="diamond"></span>{t(PW.eyebrow, lang)}</span>
         <h2 class="h-xl pw-title" id="pw-h">{t(PW.title, lang)}</h2>
       </div></div>
-      <div class="pw-pick" role="group" aria-labelledby="pw-iam">
+      {/* one row of options; when they do not fit it scrolls sideways (swipe, or the arrow buttons on desktop) */}
+      <div class="pw-pick">
         <span class="pw-iam" id="pw-iam">{t(PW.iam, lang)}</span>
-        {pathways.map((pw, i) => (
-          <button type="button" class="pw-chip" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`pw-${pw.id}`} data-pw={pw.id}><Icon name={pw.icon} />{t(pw.label, lang)}</button>
-        ))}
+        <div class="pw-scroll" data-pw-scroll>
+          <div class="pw-chips" role="group" aria-labelledby="pw-iam">
+            {pathways.map((pw, i) => (
+              <button type="button" class="pw-chip" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`pw-${pw.id}`} data-pw={pw.id}><Icon name={pw.icon} />{t(pw.label, lang)}</button>
+            ))}
+          </div>
+          <button type="button" class="pw-nav pw-nav--prev" data-pw-nav="-1" tabindex="-1" aria-hidden="true" hidden><Icon name="arrow" /></button>
+          <button type="button" class="pw-nav pw-nav--next" data-pw-nav="1" tabindex="-1" aria-hidden="true" hidden><Icon name="arrow" /></button>
+        </div>
       </div>
       {pathways.map((pw, i) => (
         <ol class:list={['pw-road', i === 0 && 'pw-anim']} id={`pw-${pw.id}`} data-pw-panel={pw.id} hidden={i !== 0} aria-label={`${t(PW.iam, lang)} ${t(pw.label, lang)}`}>
