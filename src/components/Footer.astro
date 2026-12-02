@@ -27,7 +27,7 @@ const nlForm = site.tally.newsletter?.[lang] || site.tally.newsletter?.en;
   <div class="stripe-edge" aria-hidden="true"></div>
   {nlForm && (
     <div class="container">
-      <section class="nl-band" aria-labelledby="nl-title">
+      <section class="nl-band" id="newsletter" aria-labelledby="nl-title">
         <div class="nl-copy">
           <h2 id="nl-title" class="nl-title">{L.newsletter}</h2>
           <p>{L.nl_text}</p>

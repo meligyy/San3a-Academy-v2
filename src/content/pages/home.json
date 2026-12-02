@@ -341,12 +341,12 @@
   "v2": {
     "hero": {
       "eyebrow": {
-        "en": "San3a Academy · since 2015",
-        "ar": "صنعة أكاديمي · من ٢٠١٥"
+        "en": "San3a Academy · Cairo · since 2015",
+        "ar": "صنعة أكاديمي · القاهرة · من ٢٠١٥"
       },
       "lead": {
-        "en": "Hands-on programs in digital fabrication, electronics, IoT and design thinking, for students, engineers and career changers. Real projects, from idea to working prototype.",
-        "ar": "برامج عملية في التصنيع الرقمي والإلكترونيات وإنترنت الأشياء والتفكير التصميمي، للطلبة والمهندسين واللي بيغيّروا مجالهم. مشاريع حقيقية من الفكرة لحد نموذج شغّال."
+        "en": "Hands-on courses in fabrication, electronics and IoT, built around real projects.",
+        "ar": "كورسات عملية في التصنيع والإلكترونيات وإنترنت الأشياء، مبنية على مشاريع حقيقية."
       },
       "ctaPrimary": {
         "en": "Browse learning experiences",
@@ -355,10 +355,6 @@
       "ctaSecondary": {
         "en": "Maker Diploma",
         "ar": "دبلومة الميكر"
-      },
-      "note": {
-        "en": "In person at Fab Lab Egypt in Maadi, Cairo, or hybrid.",
-        "ar": "حضوري في فاب لاب إيچيبت بالمعادي، أو هجين."
       },
       "slides": [
         {
@@ -411,42 +407,6 @@
         }
       ]
     },
-    "formats": [
-      {
-        "icon": "pin",
-        "title": {
-          "en": "In person",
-          "ar": "حضوري"
-        },
-        "text": {
-          "en": "At Fab Lab Egypt in Maadi, Cairo, with machines, tools and mentors in the room.",
-          "ar": "في فاب لاب إيچيبت بالمعادي، مع الماكينات والأدوات والمدربين معاك في نفس المكان."
-        }
-      },
-      {
-        "icon": "laptop",
-        "title": {
-          "en": "Hybrid",
-          "ar": "هجين"
-        },
-        "text": {
-          "en": "Online classes on weekday evenings, building days in the lab.",
-          "ar": "كلاسات أونلاين بالليل في نص الأسبوع، وأيام بناء في المعمل."
-        }
-      },
-      {
-        "icon": "heart",
-        "title": {
-          "en": "Fully funded",
-          "ar": "ممولة بالكامل"
-        },
-        "text": {
-          "en": "Free programs for girls and educators, with our partners.",
-          "ar": "برامج مجانية للبنات والمدرسين مع شركائنا."
-        },
-        "href": "/scholarships/"
-      }
-    ],
     "who": {
       "eyebrow": {
         "en": "Who learns with us",
@@ -567,6 +527,10 @@
       "lead": {
         "en": "Hands-on courses, bootcamps and workshops, each built around a real project you take home.",
         "ar": "كورسات ومعسكرات وورش عملية، كل واحدة مبنية حوالين مشروع حقيقي تاخده معاك."
+      },
+      "soon": {
+        "en": "Virtual · coming soon",
+        "ar": "أونلاين · قريبًا"
       }
     },
     "diploma": {

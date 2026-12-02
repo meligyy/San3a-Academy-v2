@@ -463,6 +463,25 @@
     window.addEventListener('resize', railKeys);
   }
 
+  // ---- home: filter tabs over the course cards (All / Courses / Bootcamps / Workshops) ----
+  d.querySelectorAll('[data-cf-tabs]').forEach(function (tabs) {
+    var grid = tabs.nextElementSibling;
+    if (!grid || !grid.hasAttribute('data-cf-grid')) return;
+    var btns = tabs.querySelectorAll('[data-cf]');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-cf');
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        Array.prototype.forEach.call(grid.children, function (c) {
+          var show = f === 'all' || c.getAttribute('data-type') === f;
+          c.hidden = !show;
+          if (show) { c.classList.remove('cf-in'); void c.offsetWidth; c.classList.add('is-in', 'cf-in'); }
+        });
+        grid.scrollLeft = 0;
+      });
+    });
+  });
+
   // ---- catalog filters ----
   // Each chip shows how many programs it would leave, given the other filters and the search, and
   // is aria-disabled at 0, so no combination dead-ends. The count is a role="status" line written

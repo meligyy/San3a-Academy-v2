@@ -28,6 +28,8 @@ const H = home;
 const V = home.v2;
 const ar = lang === 'ar';
 const courses = coursePrograms();
+// filter tabs over the course cards: one per type present, in the order they first appear
+const courseTypes = [...courses.reduce((m, p) => m.set(p.type, (m.get(p.type) || 0) + 1), new Map())];
 const hub = hubPrograms().slice(0, 3);
 const md = getProgram('maker-diploma');
 const mdc = md ? md[lang] || md.en : null;
@@ -47,12 +49,15 @@ const homeStories = (H.proof.stories || [])
 const logoPartners = (partners.list || []).filter((p) => p.home !== false).slice(0, 12);
 const faq = ((audiences.youth[lang] || audiences.youth.en).faq || []).map((f, i, all) => (i === all.length - 1 ? { q: f.q, a: t(V.faq.pay, lang) } : f));
 const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
+// the partner-bar label's arrow stays on the line of its last word
+const hpWords = t(H.partners.eyebrow, lang).split(' ');
+const hpLast = hpWords.pop();
 ---
 <Base lang={lang} title={t(H.seo.title, lang)} description={t(H.seo.description, lang)} path="/" image={H.hero.image}>
   <section class="hero v2-hero hero--anim" data-hero>
     <div class="container v2-hero-grid">
       <div class="v2-hero-copy">
-        <span class="v2-pill">{t(V.hero.eyebrow, lang)}</span>
+        <span class="eyebrow"><span class="diamond"></span>{t(V.hero.eyebrow, lang)}</span>
         <h1 class="display hero-title">
           <span class="l1">{t(H.hero.titleA, lang)}</span>{' '}
           <span class="rot" aria-hidden="true">
@@ -62,10 +67,9 @@ const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
         </h1>
         <p class="lead v2-hero-lead">{t(V.hero.lead, lang)}</p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="#courses">{t(V.hero.ctaPrimary, lang)} <Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn-primary btn-lg" href={lp(lang, '/programs/')}>{t(V.hero.ctaPrimary, lang)} <Icon name="arrow" class="arrow" /></a>
           <a class="btn btn-outline btn-lg" href={lp(lang, '/programs/maker-diploma/')}>{t(V.hero.ctaSecondary, lang)}</a>
         </div>
-        <p class="v2-hero-note">{t(V.hero.note, lang)}</p>
         <div class="hero-live"><LiveTicker lang={lang} /></div>
       </div>
       <div class="v2-hero-media">
@@ -78,6 +82,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
               <figcaption class="v2-cap"><span class="k">{ar ? 'من صنع المتعلمين' : 'Made by learners'}</span><span class="t">{t(sl.caption, lang)}</span></figcaption>
             </figure>
           ))}
+          <Shapes variant="cluster" />
           {/* B2B, as on v1: a box for organisations that stays on the slider while the photos change */}
           {H.hero.org && (
             <a class="hero-org" href={lp(lang, H.hero.org.href || '/partners/')} data-track="partner_click">
@@ -98,20 +103,22 @@ const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="v2-formats" aria-label={ar ? 'طرق التعلّم' : 'Ways to learn'}>
-    <div class="container v2-formats-grid">
-      {V.formats.map((f) => {
-        const Tag = f.href ? 'a' : 'div';
-        return (
-          <Tag class="v2-format" href={f.href ? lp(lang, f.href) : undefined}>
-            <span class="v2-ico" aria-hidden="true"><Icon name={f.icon} /></span>
-            <span><strong>{t(f.title, lang)}</strong><span class="d">{t(f.text, lang)}</span></span>
-          </Tag>
-        );
-      })}
-    </div>
+    {logoPartners.length > 0 && (
+      <div class="hero-partners">
+        <div class="container hp-inner">
+          {/* one link to the organisations page; the moving logos are plain images (no off-screen tab stops) */}
+          <a class="hp-label" href={lp(lang, '/partners/')}>{hpWords.length > 0 && `${hpWords.join(' ')} `}<span class="hp-nw">{hpLast}<Icon name="arrow" class="arrow" /></span></a>
+          <div class="hp-marquee" data-hp-marquee>
+            <ul class="hp-track" aria-label={t(H.partners.eyebrow, lang)}>
+              {[0, 1].map((copy) => logoPartners.map((p) => (
+                <li class="hp-item" aria-hidden={copy === 1 ? 'true' : undefined}><PartnerLogo partner={p} /></li>
+              )))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    )}
+    <div class="hero-stripes" aria-hidden="true">{[1,2,3,4,5,6,7,8].map((n) => <span style={`--n:${n}`}></span>)}</div>
   </section>
 
   <section id="who" class="section" aria-labelledby="who-h">
@@ -122,7 +129,7 @@ const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
       </div></div>
       <ul class="v2-who">
         {V.who.items.map((w) => (
-          <li><a class="v2-who-card" href={lp(lang, w.href)}>
+          <li class="reveal"><a class="v2-who-card" href={lp(lang, w.href)}>
             <span class="v2-ico" aria-hidden="true"><Icon name={w.icon} /></span>
             <strong>{t(w.title, lang)}</strong>
             <span class="d">{t(w.text, lang)}</span>
@@ -137,14 +144,20 @@ const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow"><span class="diamond"></span>{t(V.courses.eyebrow, lang)}</span>
+          <span class="eyebrow"><span class="diamond"></span>{t(V.courses.eyebrow, lang)}{V.courses.soon && <span class="soon-tag">{t(V.courses.soon, lang)}</span>}</span>
           <h2 class="h-xl" id="courses-h">{t(V.courses.title, lang)}</h2>
           <p class="lead">{t(V.courses.lead, lang)}</p>
         </div>
         <a class="link-arrow" href={lp(lang, '/programs/')}>{L.view_all_programs} <Icon name="arrow" class="arrow" /></a>
       </div>
-      <div class="grid grid-3 home-rail">
-        {courses.map((p) => <div class="reveal"><ProgramCard program={p} lang={lang} /></div>)}
+      {courseTypes.length > 1 && (
+        <div class="cf-tabs" role="group" aria-label={ar ? 'نوع البرنامج' : 'Type of program'} data-cf-tabs>
+          <button type="button" aria-pressed="true" data-cf="all">{ar ? 'الكل' : 'All'} <span class="n">{courses.length}</span></button>
+          {courseTypes.map(([type, n]) => <button type="button" aria-pressed="false" data-cf={type}>{L[`type_${type}s`] || L[`type_${type}`]} <span class="n">{n}</span></button>)}
+        </div>
+      )}
+      <div class="grid grid-3 home-rail" data-cf-grid>
+        {courses.map((p) => <div class="reveal" data-type={p.type}><ProgramCard program={p} lang={lang} /></div>)}
       </div>
     </div>
   </section>
@@ -177,8 +190,8 @@ const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
   )}
 
   <section id="how" class="section section--alt" aria-labelledby="how-h">
-    <div class="container">
-      <div class="section-head"><div>
+    <div class="container v2-how-wrap">
+      <div class="section-head v2-how-head"><div>
         <span class="eyebrow"><span class="diamond"></span>{t(H.how.eyebrow, lang)}</span>
         <h2 class="h-xl" id="how-h">{t(H.how.title, lang)}</h2>
         <p class="lead">{t(H.how.lead, lang)}</p>
@@ -216,24 +229,6 @@ const HERO_SIZES = '(max-width: 900px) 100vw, 560px';
       <p class="mt-2 mb-0 home-source">{t(H.proof.source, lang)}</p>
     </div>
   </section>
-
-  {logoPartners.length > 0 && (
-    <section class="v2-logos" aria-labelledby="logos-h">
-      <div class="container"><p class="eyebrow v2-logos-h" id="logos-h"><span class="diamond"></span>{t(H.partners.eyebrow, lang)}</p></div>
-      <div class="hero-partners v2-hp">
-        <div class="container hp-inner">
-          <a class="hp-label" href={lp(lang, '/partners/')}>{ar ? 'اشتغل معانا' : 'Work with us'}<Icon name="arrow" class="arrow" /></a>
-          <div class="hp-marquee" data-hp-marquee>
-            <ul class="hp-track" aria-label={t(H.partners.eyebrow, lang)}>
-              {[0, 1].map((copy) => logoPartners.map((p) => (
-                <li class="hp-item" aria-hidden={copy === 1 ? 'true' : undefined}><PartnerLogo partner={p} /></li>
-              )))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
 
   <section class="section section--tight">
     <div class="container">

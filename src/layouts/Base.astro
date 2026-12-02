@@ -141,6 +141,14 @@ const liveConfig = {
   </head>
   <body data-audience={audience} data-program={program}>
     <a class="skip-link" href="#main">{L.skip}</a>
+    {/* announcement: virtual learning is coming (owner's news); the link goes to the newsletter sign-up in the footer */}
+    <div class="announce">
+      <div class="container announce-inner">
+        <span class="announce-k">{lang === 'ar' ? 'جديد' : 'New'}</span>
+        <span class="announce-t"><span class="announce-long">{L.announce_virtual}</span><span class="announce-short">{L.announce_short}</span></span>
+        <a class="announce-a" href="#newsletter">{L.announce_cta}<span class="sr-only">: {L.announce_virtual}</span> <span aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span></a>
+      </div>
+    </div>
     <Header lang={lang} path={path} altPath={altPath} program={program} audience={audience} />
     <main id="main">
       <slot />
