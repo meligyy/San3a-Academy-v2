@@ -1936,3 +1936,38 @@ html[lang="ar"] .soon-tag { letter-spacing: 0; }
 /* the partner logo strip sits on a solid band, so the background shapes never run behind the logos */
 .v2-hero .hero-partners { background: #fff; }
 .announce-a span[aria-hidden] { display: inline-block; text-decoration: none; }
+
+/* how you can learn: in person & hybrid open now, virtual coming soon (in the hero, under the buttons) */
+.v2-status { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.v2-status li { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .92rem; font-weight: 600; color: var(--ink-2); }
+.v2-status b { font-weight: 800; color: var(--ink); }
+.v2-status .sep { color: var(--ink-3); }
+.v2-status .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(207,32,39,.45); animation: statusPulse 2s infinite; }
+.v2-status [data-state="soon"] { border-style: dashed; border-color: #D9C6CB; }
+.v2-status [data-state="soon"] .dot { background: transparent; border: 2px solid var(--ink-3); width: 10px; height: 10px; box-shadow: none; animation: none; }
+.v2-status [data-state="soon"] b { color: var(--red); }
+@keyframes statusPulse { 70% { box-shadow: 0 0 0 7px rgba(207,32,39,0); } 100% { box-shadow: 0 0 0 0 rgba(207,32,39,0); } }
+@media (prefers-reduced-motion: reduce) { .v2-status .dot { animation: none; } }
+.v2-hero .hero-live { margin-top: 14px; }
+
+/* desktop: the hero, logo bar included, fits the first screen (as on v1): the photo takes the height that is left */
+@media (min-width: 901px) {
+  .v2-hero-grid { padding-block: clamp(24px, 5svh, 72px); }
+  .v2-hero .hero-slides { max-height: calc(100svh - var(--header-h) - 40px - 92px - 2 * clamp(24px, 5svh, 72px) - 22px); min-height: 360px; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .v2-hero h1.hero-title { margin-bottom: 12px; }
+  .v2-hero .hero-cta { margin-top: 16px; }
+  .v2-status { margin-top: 12px; }
+  .v2-hero .hero-live { margin-top: 10px; }
+}
+/* "Virtual · Coming soon" chip and tag open the waitlist form */
+.v2-status [data-state="soon"] { padding: 0; }
+.v2-status [data-state="soon"] a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; color: inherit; text-decoration: none; border-radius: inherit; }
+.v2-status .notify { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 4px; padding-inline-start: 10px; border-inline-start: 1px solid var(--line); color: var(--red); font-weight: 700; }
+.v2-status .notify .arrow { width: 14px; height: 14px; }
+html[dir="rtl"] .v2-status .notify .arrow, html[dir="rtl"] .soon-tag .arrow { transform: scaleX(-1); }
+.v2-status [data-state="soon"]:hover { border-color: var(--red); background: #fff7f7; }
+a.soon-tag { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: background var(--dur); }
+a.soon-tag:hover { background: var(--red); color: #fff; }
+.soon-tag .arrow { width: 12px; height: 12px; }

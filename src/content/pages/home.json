@@ -405,6 +405,30 @@
             "ar": "خاتم سلك نحاس · من الطباعة ثلاثية الأبعاد للمجوهرات"
           }
         }
+      ],
+      "status": [
+        {
+          "state": "open",
+          "label": {
+            "en": "In person & hybrid",
+            "ar": "حضوري وهجين"
+          },
+          "value": {
+            "en": "Open now",
+            "ar": "متاح دلوقتي"
+          }
+        },
+        {
+          "state": "soon",
+          "label": {
+            "en": "Virtual",
+            "ar": "أونلاين"
+          },
+          "value": {
+            "en": "Coming soon",
+            "ar": "قريبًا"
+          }
+        }
       ]
     },
     "who": {

@@ -17,6 +17,7 @@ import { s } from '../i18n/ui.js';
 import { getProgram, stories } from '../lib/content.js';
 import { cardFacts } from '../lib/catalog.js';
 import { coursePrograms, hubPrograms } from '../lib/v2.js';
+import { site } from '../data/site.js';
 import home from '../content/pages/home.json';
 import partners from '../content/pages/partners.json';
 import audiences from '../content/pages/audiences.json';
@@ -28,6 +29,8 @@ const H = home;
 const V = home.v2;
 const ar = lang === 'ar';
 const courses = coursePrograms();
+const virtualForm = site.tally.virtual?.[lang] || site.tally.virtual?.en;
+const virtualHref = (src) => `https://tally.so/r/${virtualForm}?lang=${lang}&source=virtual_${src}`;
 // filter tabs over the course cards: one per type present, in the order they first appear
 const courseTypes = [...courses.reduce((m, p) => m.set(p.type, (m.get(p.type) || 0) + 1), new Map())];
 const hub = hubPrograms().slice(0, 3);
@@ -70,6 +73,15 @@ const hpLast = hpWords.pop();
           <a class="btn btn-primary btn-lg" href={lp(lang, '/programs/')}>{t(V.hero.ctaPrimary, lang)} <Icon name="arrow" class="arrow" /></a>
           <a class="btn btn-outline btn-lg" href={lp(lang, '/programs/maker-diploma/')}>{t(V.hero.ctaSecondary, lang)}</a>
         </div>
+        {V.hero.status && (
+          <ul class="v2-status" aria-label={ar ? 'إزاي تتعلّم معانا' : 'How you can learn'}>
+            {V.hero.status.map((x) => x.state === 'soon' && virtualForm ? (
+              <li data-state={x.state}><a href={virtualHref('hero')} target="_blank" rel="noopener" data-tally-popup={virtualForm} data-source="virtual_hero" data-track="virtual_notify"><span class="dot" aria-hidden="true"></span>{t(x.label, lang)}<span class="sep" aria-hidden="true">·</span><b>{t(x.value, lang)}</b><span class="notify">{ar ? 'بلّغني' : 'Get notified'} <Icon name="arrow" class="arrow" /></span></a></li>
+            ) : (
+              <li data-state={x.state}><span class="dot" aria-hidden="true"></span>{t(x.label, lang)}<span class="sep" aria-hidden="true">·</span><b>{t(x.value, lang)}</b></li>
+            ))}
+          </ul>
+        )}
         <div class="hero-live"><LiveTicker lang={lang} /></div>
       </div>
       <div class="v2-hero-media">
@@ -144,7 +156,9 @@ const hpLast = hpWords.pop();
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow"><span class="diamond"></span>{t(V.courses.eyebrow, lang)}{V.courses.soon && <span class="soon-tag">{t(V.courses.soon, lang)}</span>}</span>
+          <span class="eyebrow"><span class="diamond"></span>{t(V.courses.eyebrow, lang)}{V.courses.soon && (virtualForm
+            ? <a class="soon-tag" href={virtualHref('courses')} target="_blank" rel="noopener" data-tally-popup={virtualForm} data-source="virtual_courses" data-track="virtual_notify">{t(V.courses.soon, lang)} <Icon name="arrow" class="arrow" /></a>
+            : <span class="soon-tag">{t(V.courses.soon, lang)}</span>)}</span>
           <h2 class="h-xl" id="courses-h">{t(V.courses.title, lang)}</h2>
           <p class="lead">{t(V.courses.lead, lang)}</p>
         </div>

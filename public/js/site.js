@@ -896,19 +896,33 @@
     var warm = function () { loadTallyJs(); };
     a.addEventListener('pointerenter', warm, { once: true });
     a.addEventListener('focus', warm, { once: true });
-    if ('IntersectionObserver' in window) {
+    a.addEventListener('touchstart', warm, { once: true, passive: true });
+    // data-tally-lazy (the announcement bar, on every page): load Tally's script only when someone reaches for the link
+    if (!a.hasAttribute('data-tally-lazy') && 'IntersectionObserver' in window) {
       var tio = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { warm(); tio.disconnect(); } }, { rootMargin: '300px 0px' });
       tio.observe(a);
     }
-    a.addEventListener('click', function (e) {
-      if (!window.Tally || typeof window.Tally.openPopup !== 'function') return; // falls back to the new-tab link
-      e.preventDefault();
+    var ready = function () { return window.Tally && typeof window.Tally.openPopup === 'function'; };
+    var open = function () {
       var q = new URLSearchParams(location.search), hf = { lang: d.documentElement.lang || 'en', source: a.getAttribute('data-source') || 'site', originPage: location.pathname };
       ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) hf[k] = q.get(k); });
       window.Tally.openPopup(fid, {
         layout: 'modal', width: 680, overlay: true, hiddenFields: hf,
         onClose: function () { try { a.focus({ preventScroll: true }); } catch (err) {} },
       });
+    };
+    a.addEventListener('click', function (e) {
+      if (ready()) { e.preventDefault(); open(); return; }
+      if (tallyState === 'error') return; // Tally can't load: the link opens the form in a new tab
+      // clicked before the script arrived: wait for it (up to 6 s) and open the popup, instead of leaving the page
+      e.preventDefault();
+      loadTallyJs();
+      var t0 = Date.now();
+      (function wait() {
+        if (ready()) { open(); return; }
+        if (tallyState === 'error' || Date.now() - t0 > 6000) { window.open(a.href, '_blank', 'noopener'); return; }
+        setTimeout(wait, 80);
+      })();
     });
   });
 
